@@ -1,7 +1,7 @@
 package main
 
 import (
- 	"net/http"
+	"net/http"
 	"text/template"
 )
 
@@ -11,10 +11,8 @@ func HomeHandler(w http.ResponseWriter, r *http.Request) {
 }
 
 func CalculatriceHandler(w http.ResponseWriter, r *http.Request) {
-	tmpl := template.Must(template.ParseFiles("./pages/calculatrice.html"))
-	tmpl.Execute(w, nil)
+	http.ServeFile(w, r, "./pages/Projet_Cal/calculatrice.html")
 }
-
 
 // func handleHTTPError(w http.ResponseWriter, err error) {
 // 	http.Error(w, err.Error(), http.StatusInternalServerError)
@@ -23,7 +21,6 @@ func CalculatriceHandler(w http.ResponseWriter, r *http.Request) {
 func erreurHandler(w http.ResponseWriter, r *http.Request) {
 	http.ServeFile(w, r, "./pages/404.html")
 }
-
 
 func setupRoutes() {
 	http.HandleFunc("/index", HomeHandler)
@@ -41,5 +38,5 @@ func main() {
 		erreurHandler(w, r)
 	})
 
-	http.ListenAndServe(":8028", nil)
+	http.ListenAndServe(":8029", nil)
 }
