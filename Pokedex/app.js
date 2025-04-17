@@ -42,7 +42,7 @@ if (typeof window !== 'undefined' && typeof document !== 'undefined') {
             div.classList.add('pokemon');
             div.setAttribute('data-name', pokemon.name); // Ajoute un attribut pour identifier le Pokémon
             div.innerHTML = `
-                <img src="${pokemon.sprites.front_default}" alt="${pokemon.name}">
+                <img src="${pokemon.sprites.front_default}" alt="Image non disponible">
                 <p>${pokemon.name}</p>
                 <a href="detail.html?name=${pokemon.name}">Voir détails</a>
             `;
@@ -51,17 +51,35 @@ if (typeof window !== 'undefined' && typeof document !== 'undefined') {
 
         // Load more Pokémon on button click
         loadMoreButton?.addEventListener('click', () => {
-            if (nextUrl) fetchPokemons(nextUrl);
+            if (nextUrl) {
+                fetchPokemons(nextUrl).then(() => {
+                    if (!nextUrl) {
+                        loadMoreButton.disabled = true; // Disable the button if no more Pokémon to load
+                        loadMoreButton.textContent = 'Aucun autre Pokémon à charger';
+                    }
+                });
+            }
         });
 
         // Load more Pokémon when reaching the bottom of the page
         window.addEventListener('scroll', () => {
+            // Disable auto-scroll loading if a filter is applied
+            if (typeFilter?.value) return;
+
             if (window.innerHeight + window.scrollY >= document.body.offsetHeight - 100) {
                 // Vérifie si on est proche du bas de la page
-                if (nextUrl) fetchPokemons(nextUrl);
+                if (nextUrl) {
+                    fetchPokemons(nextUrl).then(() => {
+                        if (!nextUrl) {
+                            loadMoreButton.disabled = true; // Disable the button if no more Pokémon to load
+                            loadMoreButton.textContent = 'Aucun autre Pokémon à charger';
+                        }
+                    });
+                }
             }
         });
 
+        
         // Display Pokémon from the global list
         function displayPokemonsFromList(pokemonListToDisplay) {
             pokemonList.innerHTML = ''; // Réinitialiser la liste
@@ -81,13 +99,34 @@ if (typeof window !== 'undefined' && typeof document !== 'undefined') {
         // Filter Pokémon by type
         typeFilter?.addEventListener('change', async () => {
             const type = typeFilter.value;
+            loadMoreButton.disabled = false; // Re-enable the button for new type selection
+            loadMoreButton.textContent = 'Charger plus'; // Reset button text
+
             if (type) {
                 const response = await fetch(`${TYPE_API_URL}/${type}`);
                 const data = await response.json();
-                const filteredPokemons = data.pokemon.map(p => p.pokemon);
-                displayPokemonsFromList(filteredPokemons);
+                const filteredPokemons = data.pokemon.map(p => p.pokemon); // Extract Pokémon from the type data
+
+                pokemonList.innerHTML = ''; // Clear the list
+                for (let pokemon of filteredPokemons) {
+                    const pokemonData = await fetchPokemon_PokemonDetails(pokemon.url);
+                    displayPokemon(pokemonData); // Display only Pokémon of the selected type
+                }
+
+                // Disable the button if all Pokémon of the type are loaded
+                loadMoreButton.disabled = true;
+                loadMoreButton.textContent = 'Tous les Pokémon de ce type sont chargés';
             } else {
-                displayPokemonsFromList(allPokemons);
+                // If no type is selected, display all Pokémon
+                pokemonList.innerHTML = '';
+                allPokemons.forEach(async (pokemon) => {
+                    const pokemonData = await fetchPokemon_PokemonDetails(pokemon.url);
+                    displayPokemon(pokemonData);
+                });
+
+                // Re-enable the button for loading more Pokémon
+                loadMoreButton.disabled = false;
+                loadMoreButton.textContent = 'Charger plus';
             }
         });
 
