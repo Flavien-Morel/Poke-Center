@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pokedex</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <h1>Pokedex</h1>
+        <input type="text" id="search" placeholder="Rechercher un Pokémon...">
+        <select id="type-filter">
+            <option value="">Tous les types</option>
+        </select>
+    </header>
+    
+    <main>
+        <div id="pokemon-list" class="pokemon-container"></div>
+        <button id="load-more">Charger plus</button>
+    </main>
+    
+    <script src="../../Pokedex/app.js"></script>
+</body>
+</html>
