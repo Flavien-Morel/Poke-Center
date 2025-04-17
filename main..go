@@ -32,6 +32,10 @@ func main() {
 	fs := http.FileServer(http.Dir("static"))
 	http.Handle("/static/", http.StripPrefix("/static/", fs))
 
+	// Serveur des fichiers depuis le dossier Calculatrice
+	calculatriceFs := http.FileServer(http.Dir("Calculatrice"))
+	http.Handle("/Calculatrice/", http.StripPrefix("/Calculatrice/", calculatriceFs))
+
 	setupRoutes()
 
 	http.HandleFunc("/", func(w http.ResponseWriter, r *http.Request) {
