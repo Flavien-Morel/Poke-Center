@@ -42,7 +42,7 @@ if (typeof window !== 'undefined' && typeof document !== 'undefined') {
             div.classList.add('pokemon');
             div.setAttribute('data-name', pokemon.name); // Ajoute un attribut pour identifier le Pokémon
             div.innerHTML = `
-                <img src="${pokemon.sprites.front_default}" alt="Image non disponible">
+                <img src="${pokemon.sprites.front_default}" alt="Image non disponibale">
                 <p>${pokemon.name}</p>
                 <a href="detail.html?name=${pokemon.name}">Voir détails</a>
             `;
@@ -62,24 +62,6 @@ if (typeof window !== 'undefined' && typeof document !== 'undefined') {
         });
 
         // Load more Pokémon when reaching the bottom of the page
-        window.addEventListener('scroll', () => {
-            // Disable auto-scroll loading if a filter is applied
-            if (typeFilter?.value) return;
-
-            if (window.innerHeight + window.scrollY >= document.body.offsetHeight - 100) {
-                // Vérifie si on est proche du bas de la page
-                if (nextUrl) {
-                    fetchPokemons(nextUrl).then(() => {
-                        if (!nextUrl) {
-                            loadMoreButton.disabled = true; // Disable the button if no more Pokémon to load
-                            loadMoreButton.textContent = 'Aucun autre Pokémon à charger';
-                        }
-                    });
-                }
-            }
-        });
-
-        
         // Display Pokémon from the global list
         function displayPokemonsFromList(pokemonListToDisplay) {
             pokemonList.innerHTML = ''; // Réinitialiser la liste
