@@ -14,10 +14,11 @@ function displayPokemonsFromList(pokemonListToDisplay, pokemonList) {
 function displayPokemon(pokemon, pokemonList) {
     // Vérifie si le Pokémon est déjà affiché
     if (document.querySelector(`.pokemon[data-name="${pokemon.name}"]`)) {
-        console.log(`Le Pokémon ${pokemon.name} est déjà affiché.`);
         return;
     }
     
+    //console.log(`Displaying Pokémon: ${pokemon.name}`);
+
     const div = document.createElement('div');
     div.classList.add('pokemon');
     div.setAttribute('data-name', pokemon.name); // Ajoute un attribut pour identifier le Pokémon

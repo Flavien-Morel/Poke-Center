@@ -1,11 +1,11 @@
 // Fetch and display Pokémon list
-async function fetchPokemons(url, pokemonList) {
+async function fetchPokemons(url) {
     const data = await fetchPokemon_PokemonDetails(url);
     nextUrl = data.next;
     
     for (let pokemon of data.results) {
         const pokemonData = await fetchPokemon_PokemonDetails(pokemon.url);
-        displayPokemon(pokemonData, pokemonList);
+        return pokemonData;
     }
 }
 
