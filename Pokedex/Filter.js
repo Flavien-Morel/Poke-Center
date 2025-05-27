@@ -1,6 +1,6 @@
 let currentRequestId = 0;
 
-async function Filter(pokemonList, type) {
+async function Filter(pokemonList, type, searchQuery = "") {
     // Incrémente le token à chaque appel
     const requestId = ++currentRequestId;
 
@@ -19,6 +19,13 @@ async function Filter(pokemonList, type) {
         const data = await response.json();
         Pokemons = data.results // Extract Pokémon from the type data
         console.log('All Pokémon fetched:', Pokemons);
+    }
+
+    // Filtre par nom si une recherche est saisie
+    if (searchQuery) {
+      Pokemons = Pokemons.filter(pokemon =>
+        pokemon.name.toLowerCase().includes(searchQuery.toLowerCase())
+      );
     }
 
            

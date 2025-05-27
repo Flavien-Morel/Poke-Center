@@ -16,10 +16,12 @@ if (typeof window !== 'undefined' && typeof document !== 'undefined') {
 
         // Search Pokémon by name
         searchInput?.addEventListener('input', () => {
-            const query = searchInput.value.toLowerCase();
-            const filteredPokemons = allPokemons.filter(pokemon => pokemon.name.includes(query));
-            displayPokemonsFromList(filteredPokemons, pokemonList);
+          const query = searchInput.value.toLowerCase();
+          // Récupère la valeur du filtre type si besoin
+          const type = typeFilter?.value || null;
+          Filter(pokemonList, type, query);
         });
+
 
         // Filter Pokémon by type
         typeFilter?.addEventListener('change', async () => {
