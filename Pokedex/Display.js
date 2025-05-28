@@ -23,9 +23,11 @@ function displayPokemon(pokemon, pokemonList) {
     div.classList.add('pokemon');
     div.setAttribute('data-name', pokemon.name); // Ajoute un attribut pour identifier le Pokémon
     div.innerHTML = `
-        <img src="${pokemon.sprites.front_default}" alt="Image non disponibale">
-        <p>${pokemon.name}</p>
-        <a href="detail.html?name=${pokemon.name}">Voir détails</a>
-    `;
+        <div class="pokemon-image">
+            <img src="${pokemon.sprites.front_default}" alt="Image non disponibale">
+        </div>
+        <div class="pokemon-title">${pokemon.name}</div>
+        <!--<a href="detail.html?name=${pokemon.name}">Voir détails</a>-->
+        `;
     pokemonList.appendChild(div);
 }
