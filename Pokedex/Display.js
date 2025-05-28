@@ -1,4 +1,25 @@
-        // Load more Pokémon when reaching the bottom of the page
+const typeColors = {
+    normal:   '#A8A77A',
+    fire:     '#EE8130',
+    water:    '#6390F0',
+    electric: '#F7D02C',
+    grass:    '#7AC74C',
+    ice:      '#96D9D6',
+    fighting: '#C22E28',
+    poison:   '#A33EA1',
+    ground:   '#E2BF65',
+    flying:   '#A98FF3',
+    psychic:  '#F95587',
+    bug:      '#A6B91A',
+    rock:     '#B6A136',
+    ghost:    '#735797',
+    dragon:   '#6F35FC',
+    dark:     '#705746',
+    steel:    '#B7B7CE',
+    fairy:    '#D685AD'
+};
+
+// Load more Pokémon when reaching the bottom of the page
         // Display Pokémon from the global list
 function displayPokemonsFromList(pokemonListToDisplay, pokemonList) {
     console.log(pokemonListToDisplay);
@@ -17,10 +38,15 @@ function displayPokemon(pokemon, pokemonList) {
         return;
     }
     
-    //console.log(`Displaying Pokémon: ${pokemon.name}`);
+    // Récupère le type principal
+    const mainType = pokemon.types[0].type.name;
+    const bgColor = typeColors[mainType] || 'white'; // couleur par défaut
 
     const div = document.createElement('div');
     div.classList.add('pokemon');
+    // Ajoute le style inline pour le background dynamique
+    div.style.background = bgColor;
+
     div.setAttribute('data-name', pokemon.name); // Ajoute un attribut pour identifier le Pokémon
     div.innerHTML = `
         <div class="pokemon-image">
