@@ -44,10 +44,15 @@ function displayPokemon(pokemon, pokemonList) {
 
     const div = document.createElement('div');
     div.classList.add('pokemon');
+    div.setAttribute('data-name', pokemon.name); // Ajoute un attribut pour identifier le Pokémon
+    
     // Ajoute le style inline pour le background dynamique
     div.style.background = bgColor;
 
-    div.setAttribute('data-name', pokemon.name); // Ajoute un attribut pour identifier le Pokémon
+    div.onclick = () => {
+        window.location.href = 'detail.html?name=' + pokemon.name;
+    };
+
     div.innerHTML = `
         <div class="pokemon-image">
             <img src="${pokemon.sprites.front_default}" alt="Image non disponibale">

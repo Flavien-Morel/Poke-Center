@@ -66,6 +66,7 @@ input, select {
 
 .pokemon:hover {
     transform: scale(1.05);
+    cursor: pointer;
 }
 
 .pokemon-image img {
