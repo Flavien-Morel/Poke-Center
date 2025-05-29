@@ -16,7 +16,8 @@ const typeColors = {
     dragon:   '#6F35FC',
     dark:     '#705746',
     steel:    '#B7B7CE',
-    fairy:    '#D685AD'
+    fairy:    '#D685AD',
+    bird:     '#A98FF3'
 };
 
 // Load more Pokémon when reaching the bottom of the page
@@ -38,16 +39,14 @@ function displayPokemon(pokemon, pokemonList) {
         return;
     }
     
-    // Récupère le type principal
-    const mainType = pokemon.types[0].type.name;
-    const bgColor = typeColors[mainType] || 'white'; // couleur par défaut
+    const { FirstColor, SecondaryColor } = TypeColors(pokemon);
 
     const div = document.createElement('div');
     div.classList.add('pokemon');
     div.setAttribute('data-name', pokemon.name); // Ajoute un attribut pour identifier le Pokémon
     
     // Ajoute le style inline pour le background dynamique
-    div.style.background = bgColor;
+    div.style.background = `linear-gradient(135deg, ${FirstColor} 0% 50%, ${SecondaryColor} 50% 100%)`;
 
     div.onclick = () => {
         window.location.href = 'detail.html?name=' + pokemon.name;
@@ -61,4 +60,19 @@ function displayPokemon(pokemon, pokemonList) {
         <!--<a href="detail.html?name=${pokemon.name}">Voir détails</a>-->
         `;
     pokemonList.appendChild(div);
+}
+
+function TypeColors(pokemon) {
+    // Fonction utilitaire pour récupérer la couleur avec fallback
+    const getColor = type => typeColors[type] || 'white';
+    
+    // Récupération des types avec fallback sur FirstType si SecondType absent
+    const FirstType = pokemon.types[0].type.name;
+    const SecondaryType = pokemon.types[1]?.type.name || FirstType;
+    
+    // Récupération des couleurs correspondantes
+    const FirstColor = getColor(FirstType);
+    const SecondaryColor = getColor(SecondaryType);
+
+    return { FirstColor, SecondaryColor };
 }
