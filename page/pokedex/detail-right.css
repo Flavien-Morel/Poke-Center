@@ -1,0 +1,82 @@
+/* right.css */
+.right-panel {
+  flex: 1 1 0;
+  padding: 44px 6vw 44px 54px;
+  background: var(--card);
+  min-width: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  border-radius: 0 0 0 36px;
+  box-shadow: 0 2px 18px var(--shadow);
+}
+
+.section-title {
+  color: var(--grass);
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin-top: 0;
+  margin-bottom: 18px;
+  letter-spacing: 1px;
+  border-bottom: 2px solid var(--grass);
+  display: inline-block;
+  padding-bottom: 4px;
+}
+
+.versions-list, .moves-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 14px;
+  margin-bottom: 24px;
+}
+
+.version-badge {
+  background: #fffde7;
+  color: #333;
+  border-radius: 18px;
+  padding: 6px 16px;
+  font-size: 0.98rem;
+  box-shadow: 0 2px 5px var(--shadow);
+  font-weight: 600;
+}
+
+.moves-list {
+  max-height: 180px;
+  overflow-y: auto;
+  padding-right: 6px;
+}
+
+.move-badge {
+  background: #e8f5e9;
+  border-radius: 16px;
+  padding: 6px 14px;
+  font-size: 0.98rem;
+  color: #222;
+  font-weight: 500;
+  margin-bottom: 3px;
+  border: 1px solid #e0e0e0;
+  white-space: nowrap;
+  display: inline-block;
+}
+
+.move-badge .move-method {
+  color: #888;
+  font-size: 0.93em;
+  margin-left: 7px;
+  font-style: italic;
+}
+
+.held-items {
+  color: #888;
+  font-style: italic;
+  margin-bottom: 18px;
+  margin-top: 0;
+}
+
+@media (max-width: 1000px) {
+  .right-panel {
+    padding: 24px 2vw 24px 2vw;
+    border-radius: 0 0 0 0;
+  }
+}

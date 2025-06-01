@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+<!--<!DOCTYPE html>
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
@@ -21,6 +21,125 @@
         </div>
     </main>
     
+    <script src="../../Pokedex/app.js"></script>
+    <script src="../../Pokedex/FetchPokemon.js"></script>
+</body>
+</html>-->
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Détails du Pokémon</title>
+    <link rel="stylesheet" href="detail-left.css" >
+    <link rel="stylesheet" href="detail-right.css">
+</head>
+<body>
+  <div class="pokedex-layout">
+    <div class="left-panel">
+      <div class="selector-row">
+        <select id="generationSelector" class="form-selector"></select>
+        <label class="shiny-checkbox-label" for="shinyCheckbox">
+          <input type="checkbox" id="shinyCheckbox" class="shiny-checkbox">
+          Shiny
+        </label>
+      </div>
+      <img class="pokemon-img" id="pokemonImage" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/1.png" alt="Bulbasaur">
+      <h1>Bulbasaur</h1>
+      <div class="poke-id">#1</div>
+      <ul class="poke-info-list">
+        <li><strong>Taille:</strong> 7 dm</li>
+        <li><strong>XP Base:</strong> 64</li>
+        <!-- Note a Revoir<li><strong>Habitat:</strong> <a href="https://pokeapi.co/api/v2/pokemon/1/encounters">Zones</a></li>
+      -->
+        <li><strong>Prochaine évolution:</strong> <a href=""> Ivysaur</a></li>
+        <li><strong>Genre:</strong> 87.5% ♂  12.5% ♀</li>
+      </ul>
+      <div class="poke-cries">
+        <audio controls src="https://raw.githubusercontent.com/PokeAPI/cries/main/cries/pokemon/latest/1.ogg"></audio>
+        <audio controls src="https://raw.githubusercontent.com/PokeAPI/cries/main/cries/pokemon/legacy/1.ogg"></audio>
+      </div>
+      <h1 class="underline">Statistic</h1>
+      <div class="poke-abilities">
+        <span class="poke-ability">Overgrow</span>
+        <span class="poke-ability hidden">Chlorophyll (cachée)</span>
+      </div>
+      <div class="poke-stats">
+        <div class="poke-stat-row">
+          <span class="poke-stat-label">PV</span>
+          <span class="poke-stat-bar-bg"><span class="poke-stat-bar" style="background:var(--stat-hp);width:45%"></span></span>
+          <span class="poke-stat-value">45</span>
+        </div>
+        <div class="poke-stat-row">
+          <span class="poke-stat-label">ATK</span>
+          <span class="poke-stat-bar-bg"><span class="poke-stat-bar" style="background:var(--stat-atk);width:49%"></span></span>
+          <span class="poke-stat-value">49</span>
+        </div>
+        <div class="poke-stat-row">
+          <span class="poke-stat-label">DEF</span>
+          <span class="poke-stat-bar-bg"><span class="poke-stat-bar" style="background:var(--stat-def);width:49%"></span></span>
+          <span class="poke-stat-value">49</span>
+        </div>
+        <div class="poke-stat-row">
+          <span class="poke-stat-label">SpA</span>
+          <span class="poke-stat-bar-bg"><span class="poke-stat-bar" style="background:var(--stat-spa);width:65%"></span></span>
+          <span class="poke-stat-value">65</span>
+        </div>
+        <div class="poke-stat-row">
+          <span class="poke-stat-label">SpD</span>
+          <span class="poke-stat-bar-bg"><span class="poke-stat-bar" style="background:var(--stat-spd);width:65%"></span></span>
+          <span class="poke-stat-value">65</span>
+        </div>
+        <div class="poke-stat-row">
+          <span class="poke-stat-label">VIT</span>
+          <span class="poke-stat-bar-bg"><span class="poke-stat-bar" style="background:var(--stat-spe);width:45%"></span></span>
+          <span class="poke-stat-value">45</span>
+        </div>
+      </div>
+    </div>
+    <div class="right-panel">
+      <div>
+        <h2 class="section-title">Objets tenus</h2>
+        <div class="held-items">Aucun</div>
+      </div>
+      <div>
+        <h2 class="section-title">Versions de jeux</h2>
+        <div class="versions-list">
+          <span class="version-badge">Red (153)</span>
+          <span class="version-badge">Blue (153)</span>
+          <span class="version-badge">Yellow (153)</span>
+          <span class="version-badge">Gold (1)</span>
+          <span class="version-badge">Silver (1)</span>
+          <span class="version-badge">Crystal (1)</span>
+          <span class="version-badge">Ruby (1)</span>
+          <span class="version-badge">Sapphire (1)</span>
+          <span class="version-badge">Emerald (1)</span>
+          <span class="version-badge">FireRed (1)</span>
+          <span class="version-badge">LeafGreen (1)</span>
+          <span class="version-badge">Diamond (1)</span>
+          <span class="version-badge">Pearl (1)</span>
+          <span class="version-badge">Platinum (1)</span>
+          <span class="version-badge">HeartGold (1)</span>
+          <span class="version-badge">SoulSilver (1)</span>
+          <span class="version-badge">Black (1)</span>
+          <span class="version-badge">White (1)</span>
+          <span class="version-badge">Black-2 (1)</span>
+          <span class="version-badge">White-2 (1)</span>
+        </div>
+      </div>
+      <div>
+        <h2 class="section-title">Mouvements</h2>
+        <div class="moves-list">
+          <span class="move-badge">Razor Wind <span class="move-method">(œuf, Gold-Silver/Crystal)</span></span>
+          <span class="move-badge">Swords Dance <span class="move-method">(machine/tutor, Multi-gen)</span></span>
+          <span class="move-badge">Cut <span class="move-method">(machine, Multi-gen)</span></span>
+          <span class="move-badge">Bind <span class="move-method">(tutor, Multi-gen)</span></span>
+          <span class="move-badge">Vine Whip <span class="move-method">(level-up, Multi-gen)</span></span>
+        </div>
+      </div>
+    </div>
+  </div>
     <script src="../../Pokedex/app.js"></script>
     <script src="../../Pokedex/FetchPokemon.js"></script>
 </body>
