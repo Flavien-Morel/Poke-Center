@@ -1,34 +1,31 @@
 let currentRequestId = 0;
 
 async function Filter(pokemonList, type, searchQuery = "") {
-    // Incrémente le token à chaque appel
+    // Verifive Request
     const requestId = ++currentRequestId;
 
-    //const response = none
-    let Pokemons = []; // Initialize an empty array to hold Pokémon
+    let Pokemons = []; // Initialize variable Pokémon
 
     if (type) {
         const data = await fetchPokemonResponse(`${TYPE_API_URL}/${type}`);
-        Pokemons = data.pokemon.map(p => p.pokemon); // Extract Pokémon from the type data
+        Pokemons = data.pokemon.map(p => p.pokemon);
         console.log(`Filtered Pokémon by type ${type}:`, Pokemons);
 
     } else {
-        // If no type is selected, fetch all Pokémon
+        // Selecte fetch all Pokémon
         const data = await fetchPokemonResponse(API_URL);
-        Pokemons = data.results // Extract Pokémon from the type data
+        Pokemons = data.results;
         console.log('All Pokémon fetched:', Pokemons);
     }
 
-    // Filtre par nom si une recherche est saisie
+    // Filter by Name
     if (searchQuery) {
       Pokemons = Pokemons.filter(pokemon =>
         pokemon.name.toLowerCase().includes(searchQuery.toLowerCase())
       );
     }
 
-           
-    //console.log(`Filtered Pokémon by type ${type}:`, filteredPokemons);
-
+    // view Pokemon in the list
     pokemonList.innerHTML = ''; // Clear the list
     for (let pokemon of Pokemons) {
         const pokemonData = await fetchPokemonResponse(pokemon.url);
@@ -36,6 +33,6 @@ async function Filter(pokemonList, type, searchQuery = "") {
             // If a new request has been made, ignore this one
             return;
         }
-        displayPokemon(pokemonData, pokemonList); // Display only Pokémon of the selected type
+        displayPokemon(pokemonData, pokemonList);
     }
 }
