@@ -10,7 +10,7 @@ async function fetchPokemons(url) {
 }
 
 // Fetch* *Utils
-async function fetchPokemon_PokemonDetails(url) {
+async function fetchPokemonResponse(url) {
     const response = await fetch(url);
     return await response.json();
 }

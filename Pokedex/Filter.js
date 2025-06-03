@@ -8,15 +8,13 @@ async function Filter(pokemonList, type, searchQuery = "") {
     let Pokemons = []; // Initialize an empty array to hold Pokémon
 
     if (type) {
-        response = await fetch(`${TYPE_API_URL}/${type}`);
-        const data = await response.json();
+        const data = await fetchPokemonResponse(`${TYPE_API_URL}/${type}`);
         Pokemons = data.pokemon.map(p => p.pokemon); // Extract Pokémon from the type data
         console.log(`Filtered Pokémon by type ${type}:`, Pokemons);
 
     } else {
         // If no type is selected, fetch all Pokémon
-        response = await fetch(API_URL);
-        const data = await response.json();
+        const data = await fetchPokemonResponse(API_URL);
         Pokemons = data.results // Extract Pokémon from the type data
         console.log('All Pokémon fetched:', Pokemons);
     }
@@ -33,8 +31,7 @@ async function Filter(pokemonList, type, searchQuery = "") {
 
     pokemonList.innerHTML = ''; // Clear the list
     for (let pokemon of Pokemons) {
-        const pokemonData = await fetchPokemon_PokemonDetails(pokemon.url);
-        console.log(pokemonData);
+        const pokemonData = await fetchPokemonResponse(pokemon.url);
         if (requestId !== currentRequestId) {
             // If a new request has been made, ignore this one
             return;
