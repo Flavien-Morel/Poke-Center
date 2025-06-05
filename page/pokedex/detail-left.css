@@ -1,18 +1,16 @@
 /* left.css */
 :root {
-  --grass: #78C850;
-  --poison: #A040A0;
   --accent: #FFDE00;
   --bg: #F8F8F8;
   --card: #FFFFFF;
   --text: #222;
   --shadow: rgba(0,0,0,0.12);
-  --stat-hp: #FF5959;
-  --stat-atk: #F5AC78;
-  --stat-def: #FAE078;
-  --stat-spa: #9DB7F5;
-  --stat-spd: #A7DB8D;
-  --stat-spe: #FA92B2;
+  --stat-PV: #FF5959;
+  --stat-ATK: #F5AC78;
+  --stat-DEF: #FAE078;
+  --stat-SpA: #9DB7F5;
+  --stat-SpD: #A7DB8D;
+  --stat-VIT: #FA92B2;
 }
 
 /* Reset global */
@@ -41,7 +39,6 @@ body {
 .left-panel {
   width: 340px;
   min-width: 240px;
-  background: linear-gradient(135deg, var(--grass) 70%, var(--poison));
   border-radius: 0 0 36px 0;
   box-shadow: 4px 0 24px var(--shadow);
   padding: 36px 24px 24px 32px;
@@ -218,6 +215,9 @@ body {
 }
 
 .poke-stat-bar {
+  display: block;
+  background: #ff5959;
+  width: 45%;
   height: 100%;
   border-radius: 8px;
   transition: width 0.5s;

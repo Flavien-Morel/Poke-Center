@@ -1,31 +1,3 @@
-<!--<!DOCTYPE html>
-<html lang="fr">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Détails du Pokémon</title>
-    <link rel="stylesheet" href="styles.css">
-</head>
-<body>
-    <header>
-        <h1>Détails du Pokémon</h1>
-        <a href="Pokedex.html">Retour à la liste</a>
-    </header>
-    
-    <main>
-        <div class="pokemon-detail">
-            <h2 id="pokemon-name"></h2>
-            <img id="pokemon-image" src="" alt="">
-            <p><strong>Type(s):</strong> <span id="pokemon-types"></span></p>
-            <p><strong>Attaques apprenables:</strong> <span id="pokemon-moves"></span></p>
-        </div>
-    </main>
-    
-    <script src="../../Pokedex/app.js"></script>
-    <script src="../../Pokedex/FetchPokemon.js"></script>
-</body>
-</html>-->
-
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -43,7 +15,7 @@
     </header>
 
   <div class="pokedex-layout">
-    <div class="left-panel">
+    <div class="left-panel" id ="backround-left-panel">
       <div class="selector-row">
         <select id="generationSelector" class="form-selector"></select>
         <label class="shiny-checkbox-label" for="shinyCheckbox">
@@ -51,58 +23,14 @@
           Shiny
         </label>
       </div>
-      <img class="pokemon-img" id="pokemonImage" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/1.png" alt="Bulbasaur">
-      <h1>Bulbasaur</h1>
-      <div class="poke-id">#1</div>
-      <ul class="poke-info-list">
-        <li><strong>Taille:</strong> 7 dm</li>
-        <li><strong>XP Base:</strong> 64</li>
-        <!-- Note a Revoir<li><strong>Habitat:</strong> <a href="https://pokeapi.co/api/v2/pokemon/1/encounters">Zones</a></li>
-      -->
-        <li><strong>Prochaine évolution:</strong> <a href=""> Ivysaur</a></li>
-        <li><strong>Genre:</strong> 87.5% ♂  12.5% ♀</li>
-      </ul>
-      <div class="poke-cries">
-        <audio controls src="https://raw.githubusercontent.com/PokeAPI/cries/main/cries/pokemon/latest/1.ogg"></audio>
-        <audio controls src="https://raw.githubusercontent.com/PokeAPI/cries/main/cries/pokemon/legacy/1.ogg"></audio>
-      </div>
+      <img class="pokemon-img" id="pokemonImage" src="" alt="Pas d'image">
+      <h1 id="pokemon-name"></h1>
+      <div class="poke-id" id="pokemon-id"></div>
+      <ul class="poke-info-list" id="pokemon-info"></ul>
+      <div class="poke-cries" id="pokemon-cries"></div>
       <h1 class="underline">Statistic</h1>
-      <div class="poke-abilities">
-        <span class="poke-ability">Overgrow</span>
-        <span class="poke-ability hidden">Chlorophyll (cachée)</span>
-      </div>
-      <div class="poke-stats">
-        <div class="poke-stat-row">
-          <span class="poke-stat-label">PV</span>
-          <span class="poke-stat-bar-bg"><span class="poke-stat-bar" style="background:var(--stat-hp);width:45%"></span></span>
-          <span class="poke-stat-value">45</span>
-        </div>
-        <div class="poke-stat-row">
-          <span class="poke-stat-label">ATK</span>
-          <span class="poke-stat-bar-bg"><span class="poke-stat-bar" style="background:var(--stat-atk);width:49%"></span></span>
-          <span class="poke-stat-value">49</span>
-        </div>
-        <div class="poke-stat-row">
-          <span class="poke-stat-label">DEF</span>
-          <span class="poke-stat-bar-bg"><span class="poke-stat-bar" style="background:var(--stat-def);width:49%"></span></span>
-          <span class="poke-stat-value">49</span>
-        </div>
-        <div class="poke-stat-row">
-          <span class="poke-stat-label">SpA</span>
-          <span class="poke-stat-bar-bg"><span class="poke-stat-bar" style="background:var(--stat-spa);width:65%"></span></span>
-          <span class="poke-stat-value">65</span>
-        </div>
-        <div class="poke-stat-row">
-          <span class="poke-stat-label">SpD</span>
-          <span class="poke-stat-bar-bg"><span class="poke-stat-bar" style="background:var(--stat-spd);width:65%"></span></span>
-          <span class="poke-stat-value">65</span>
-        </div>
-        <div class="poke-stat-row">
-          <span class="poke-stat-label">VIT</span>
-          <span class="poke-stat-bar-bg"><span class="poke-stat-bar" style="background:var(--stat-spe);width:45%"></span></span>
-          <span class="poke-stat-value">45</span>
-        </div>
-      </div>
+      <div class="poke-abilities" id="pokemon-abilities"></div>
+      <div class="poke-stats" id="pokemon-stats"></div>
     </div>
     <div class="right-panel">
       <div>
@@ -148,5 +76,9 @@
   </div>
     <script src="../../Pokedex/app.js"></script>
     <script src="../../Pokedex/FetchPokemon.js"></script>
+    <script src="../../Pokedex/Display.js"></script>
+    <script src="../../Pokedex/Utils.js"></script>
+    <script src="../../Pokedex/Detail/Detail-Sprite.js"></script>
+    <script src="../../Pokedex/Detail/Detail-Info.js"></script>
 </body>
 </html>
