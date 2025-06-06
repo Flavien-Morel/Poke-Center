@@ -1,6 +1,10 @@
 function ViewPokemonDetails(data) {
   // Initialisation
+  Version(data.sprites.versions);
+
   updateImageInit(data.id);
+  
+
 
   const { FirstColor, SecondaryColor } = TypeColors(data);
 
