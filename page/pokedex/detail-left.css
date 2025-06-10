@@ -170,7 +170,7 @@ body {
 }
 
 .poke-ability {
-  background: rgba(255,255,255,0.13);
+  background: #fff5;
   border-radius: 14px;
   padding: 5px 13px;
   font-size: 0.98rem;
@@ -179,7 +179,7 @@ body {
 }
 
 .poke-ability.hidden {
-  background: #fff5;
+  background: rgba(255,255,255,0.13);
   color: #333;
   font-style: italic;
 }
