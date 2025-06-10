@@ -131,59 +131,155 @@
 .pokemon {
     left: 65%;
     width: 25%;
+    background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
 }
 
 .pokemon h2 {
     text-align: center;
     margin-bottom: 20px;
     color: #333;
+    font-size: 1.8rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
 }
 
 .pokemon-content {
     height: calc(100% - 60px);
     overflow-y: auto;
-    padding: 10px;
+    padding: 15px;
+    scrollbar-width: thin;
+    scrollbar-color: #1976d2 #f8f9fa;
+}
+
+.pokemon-content::-webkit-scrollbar {
+    width: 8px;
+}
+
+.pokemon-content::-webkit-scrollbar-track {
+    background: #f8f9fa;
+    border-radius: 4px;
+}
+
+.pokemon-content::-webkit-scrollbar-thumb {
+    background-color: #1976d2;
+    border-radius: 4px;
 }
 
 .pokemon-calc {
-    background-color: #f8f9fa;
-    border-radius: 10px;
-    padding: 15px;
-    margin-bottom: 20px;
+    background-color: #ffffff;
+    border-radius: 15px;
+    padding: 20px;
+    margin-bottom: 25px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.pokemon-calc:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
 }
 
 .pokemon-calc h3 {
     color: #1976d2;
-    margin-bottom: 15px;
+    margin-bottom: 20px;
     text-align: center;
+    font-size: 1.4rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
 }
 
 .pokemon-calc p {
-    margin: 10px 0;
+    margin: 15px 0;
+    color: #555;
+    font-size: 1.1rem;
 }
 
 .pokemon-calc input {
     width: 100%;
-    padding: 8px;
-    border: 1px solid #ddd;
-    border-radius: 5px;
-    margin-top: 5px;
+    padding: 12px;
+    border: 2px solid #e0e0e0;
+    border-radius: 8px;
+    margin-top: 8px;
+    font-size: 1rem;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.pokemon-calc input:focus {
+    outline: none;
+    border-color: #1976d2;
+    box-shadow: 0 0 0 3px rgba(25, 118, 210, 0.1);
 }
 
 .pokemon-btn {
     width: 100%;
-    padding: 10px;
+    padding: 12px;
     background-color: #1976d2;
     color: white;
     border: none;
-    border-radius: 5px;
+    border-radius: 8px;
     cursor: pointer;
-    margin: 10px 0;
-    transition: background-color 0.3s;
+    margin: 15px 0;
+    font-size: 1.1rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 6px rgba(25, 118, 210, 0.2);
 }
 
 .pokemon-btn:hover {
     background-color: #1565c0;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 12px rgba(25, 118, 210, 0.3);
+}
+
+.pokemon-btn:active {
+    transform: translateY(1px);
+    box-shadow: 0 2px 4px rgba(25, 118, 210, 0.2);
+}
+
+/* Quick Calc Buttons */
+.quick-calc-buttons {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.quick-calc-btn {
+    padding: 12px;
+    background-color: #e3f2fd;
+    color: #1976d2;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-size: 0.95rem;
+    font-weight: 600;
+    text-align: center;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.quick-calc-btn:hover {
+    background-color: #bbdefb;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+}
+
+.quick-calc-btn.active {
+    background-color: #1976d2;
+    color: white;
+    box-shadow: 0 4px 8px rgba(25, 118, 210, 0.3);
+}
+
+.quick-calc-inputs {
+    background-color: #f8f9fa;
+    padding: 15px;
+    border-radius: 8px;
+    margin: 15px 0;
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.05);
 }
 
 body {

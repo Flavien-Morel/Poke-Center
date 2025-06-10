@@ -68,6 +68,79 @@
                 <button class="pokemon-btn">Calculer</button>
                 <p>Résultat: <span id="resultat-stats">0</span></p>
             </div>
+            <div class="pokemon-calc">
+                <h3>Calculs Rapides</h3>
+                <div class="quick-calc-buttons">
+                    <button class="quick-calc-btn" data-calc="capture">Chance de Capture</button>
+                    <button class="quick-calc-btn" data-calc="exp">Gain d'Expérience</button>
+                    <button class="quick-calc-btn" data-calc="ev">Gain d'EV</button>
+                    <button class="quick-calc-btn" data-calc="shiny">Chance Shiny</button>
+                </div>
+                <div class="quick-calc-inputs">
+                    <!-- Capture -->
+                    <div class="calc-inputs" id="capture-inputs">
+                        <p>PV actuels: <input type="number" id="pv-actuels" placeholder="PV actuels"></p>
+                        <p>PV max: <input type="number" id="pv-max" placeholder="PV max"></p>
+                        <p>Taux de capture: <input type="number" id="taux-capture"
+                                placeholder="Taux de capture (1-255)"></p>
+                        <p>Modificateur de ball: <input type="number" id="modif-ball" placeholder="Modificateur (1-4)">
+                        </p>
+                        <p>État:
+                            <select id="etat-pokemon">
+                                <option value="1">Normal</option>
+                                <option value="1.5">Paralysé/Empoisonné/Brûlé</option>
+                                <option value="2">Endormi/Gelé</option>
+                                <option value="2.5">Paralysé/Empoisonné/Brûlé + Endormi/Gelé</option>
+                            </select>
+                        </p>
+                    </div>
+                    <!-- Expérience -->
+                    <div class="calc-inputs" id="exp-inputs">
+                        <p>Niveau du Pokémon: <input type="number" id="niveau-pokemon" placeholder="Niveau (1-100)"></p>
+                        <p>Niveau du Pokémon battu: <input type="number" id="niveau-battu" placeholder="Niveau (1-100)">
+                        </p>
+                        <p>Type de Pokémon:
+                            <select id="type-pokemon">
+                                <option value="1">Normal</option>
+                                <option value="1.5">Pokémon apprivoisé</option>
+                                <option value="1.7">Pokémon apprivoisé + Équipe</option>
+                            </select>
+                        </p>
+                    </div>
+                    <!-- EV -->
+                    <div class="calc-inputs" id="ev-inputs">
+                        <p>EV de base: <input type="number" id="ev-base" placeholder="EV de base"></p>
+                        <p>Pokérus:
+                            <select id="pokerus">
+                                <option value="1">Non</option>
+                                <option value="2">Oui</option>
+                            </select>
+                        </p>
+                        <p>Bracelet Power:
+                            <select id="power-item">
+                                <option value="1">Aucun</option>
+                                <option value="2">Power</option>
+                                <option value="4">Power + Macho</option>
+                            </select>
+                        </p>
+                    </div>
+                    <!-- Shiny -->
+                    <div class="calc-inputs" id="shiny-inputs">
+                        <p>Méthode:
+                            <select id="methode-shiny">
+                                <option value="4096">Standard (1/4096)</option>
+                                <option value="1365">Masuda (1/1365)</option>
+                                <option value="512">Charm Shiny (1/512)</option>
+                                <option value="100">Échange (1/100)</option>
+                            </select>
+                        </p>
+                        <p>Nombre de rencontres: <input type="number" id="nb-rencontres"
+                                placeholder="Nombre de rencontres"></p>
+                    </div>
+                </div>
+                <button class="pokemon-btn" id="quick-calc-submit">Calculer</button>
+                <p>Résultat: <span id="resultat-quick">0</span></p>
+            </div>
         </div>
     </div>
 </body>

@@ -4,6 +4,12 @@ document.addEventListener("DOMContentLoaded", () => {
     const ecran = document.querySelector(".ecran");
     const historiqueContent = document.querySelector(".historique-content");
     const pokemonBtns = document.querySelectorAll(".pokemon-btn");
+    const pokemonResult = document.querySelector('#pokemon-result');
+    const pokemonInputs = document.querySelectorAll('.pokemon-calc input');
+    const pokemonBtn = document.querySelector('.pokemon-btn');
+    const quickCalcButtons = document.querySelectorAll('.quick-calc-btn');
+    const quickCalcInputs = document.querySelector('.quick-calc-inputs');
+    const resultatQuick = document.querySelector('#resultat-quick');
 
     // Vérifie si les éléments sont bien sélectionnés
     if (!touches.length || !ecran) {
@@ -42,32 +48,42 @@ document.addEventListener("DOMContentLoaded", () => {
 
         calculElement.appendChild(calculText);
         calculElement.appendChild(resultatText);
+
+        // Ajouter le nouveau calcul au début de l'historique
         historiqueContent.insertBefore(calculElement, historiqueContent.firstChild);
 
         // Limiter l'historique à 10 calculs
-        if (historiqueContent.children.length > 10) {
+        while (historiqueContent.children.length > 10) {
             historiqueContent.removeChild(historiqueContent.lastChild);
         }
 
         // Sauvegarder dans le tableau historique
         historique.unshift({ calcul, resultat });
+        if (historique.length > 10) {
+            historique.pop();
+        }
     }
 
     // Ajout des événements sur chaque bouton de la calculatrice
     touches.forEach((touche) => {
         touche.addEventListener("click", () => {
-            const valeur = touche.textContent;
+            const valeur = touche.textContent.toLowerCase();
 
             if (valeur === "c") {
                 // Réinitialiser l'écran
                 expression = "";
-                ecran.textContent = "";
+                ecran.textContent = "0";
             } else if (valeur === "=") {
                 // Calculer le résultat
                 try {
                     // Remplacer les symboles pour l'évaluation
                     const expressionEval = expression.replace(/×/g, '*').replace(/÷/g, '/');
                     const resultat = eval(expressionEval);
+
+                    // Vérifier si le résultat est un nombre valide
+                    if (!isFinite(resultat)) {
+                        throw new Error("Résultat invalide");
+                    }
 
                     // Formater le résultat (limiter les décimales si nécessaire)
                     const resultatFormate = Number.isInteger(resultat) ? resultat : parseFloat(resultat.toFixed(4));
@@ -105,7 +121,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
                 // Ajouter à l'historique
                 ajouterHistorique(`Dégâts: ${attaque} × ${puissance} / ${defense}`, degats);
-            } else {
+            } else if (parent.querySelector("h3").textContent === "Calcul de Stats") {
                 // Calcul des stats
                 const niveau = parseFloat(inputs[0].value) || 0;
                 const base = parseFloat(inputs[1].value) || 0;
@@ -120,4 +136,119 @@ document.addEventListener("DOMContentLoaded", () => {
             }
         });
     });
+
+    // Gestion des calculs rapides Pokémon
+    let currentQuickCalc = null;
+
+    // Cacher tous les inputs au démarrage
+    document.querySelectorAll('.calc-inputs').forEach(input => {
+        input.style.display = 'none';
+    });
+
+    quickCalcButtons.forEach(button => {
+        button.addEventListener('click', () => {
+            // Retirer la classe active de tous les boutons
+            quickCalcButtons.forEach(btn => btn.classList.remove('active'));
+            // Ajouter la classe active au bouton cliqué
+            button.classList.add('active');
+
+            currentQuickCalc = button.dataset.calc;
+
+            // Cacher tous les inputs
+            document.querySelectorAll('.calc-inputs').forEach(input => {
+                input.style.display = 'none';
+            });
+
+            // Afficher les inputs correspondants
+            document.querySelector(`#${currentQuickCalc}-inputs`).style.display = 'block';
+
+            // Mettre à jour le texte du bouton de calcul
+            const quickCalcSubmit = document.querySelector('#quick-calc-submit');
+            quickCalcSubmit.textContent = `Calculer ${button.textContent}`;
+        });
+    });
+
+    // Gestion du bouton de calcul rapide
+    document.querySelector('#quick-calc-submit').addEventListener('click', () => {
+        let result;
+
+        switch (currentQuickCalc) {
+            case 'capture':
+                const pvActuels = parseFloat(document.querySelector('#pv-actuels').value);
+                const pvMax = parseFloat(document.querySelector('#pv-max').value);
+                const tauxCapture = parseFloat(document.querySelector('#taux-capture').value);
+                const modifBall = parseFloat(document.querySelector('#modif-ball').value);
+                const etatPokemon = parseFloat(document.querySelector('#etat-pokemon').value);
+
+                if (isNaN(pvActuels) || isNaN(pvMax) || isNaN(tauxCapture) || isNaN(modifBall) || maxHP === 0) {
+                    resultatQuick.textContent = 'Veuillez entrer des valeurs valides';
+                    return;
+                }
+
+                // Formule de capture Pokémon
+                const a = ((3 * pvMax - 2 * pvActuels) * tauxCapture * modifBall) / (3 * pvMax);
+                const b = 65536 / Math.sqrt(Math.sqrt(255 / a));
+                const captureRate = Math.min(255, Math.floor(b * etatPokemon));
+                result = `Chance de capture: ${(captureRate / 255 * 100).toFixed(2)}%`;
+                break;
+
+            case 'exp':
+                const niveauPokemon = parseFloat(document.querySelector('#niveau-pokemon').value);
+                const niveauBattu = parseFloat(document.querySelector('#niveau-battu').value);
+                const typePokemon = parseFloat(document.querySelector('#type-pokemon').value);
+
+                if (isNaN(niveauPokemon) || isNaN(niveauBattu)) {
+                    resultatQuick.textContent = 'Veuillez entrer des valeurs valides';
+                    return;
+                }
+
+                // Formule de gain d'expérience
+                const baseExp = 100;
+                const expGain = Math.floor((baseExp * niveauBattu * typePokemon) / 7);
+                result = `Gain d'expérience: ${expGain}`;
+                break;
+
+            case 'ev':
+                const evBase = parseFloat(document.querySelector('#ev-base').value);
+                const pokerus = parseFloat(document.querySelector('#pokerus').value);
+                const powerItem = parseFloat(document.querySelector('#power-item').value);
+
+                if (isNaN(evBase)) {
+                    resultatQuick.textContent = 'Veuillez entrer des valeurs valides';
+                    return;
+                }
+
+                // Formule de gain d'EV
+                const evGain = Math.floor(evBase * pokerus * powerItem);
+                result = `Gain d'EV: ${evGain}`;
+                break;
+
+            case 'shiny':
+                const methodeShiny = parseFloat(document.querySelector('#methode-shiny').value);
+                const nbRencontres = parseFloat(document.querySelector('#nb-rencontres').value);
+
+                if (isNaN(nbRencontres)) {
+                    resultatQuick.textContent = 'Veuillez entrer des valeurs valides';
+                    return;
+                }
+
+                // Calcul de probabilité cumulative
+                const probaShiny = 1 - Math.pow((methodeShiny - 1) / methodeShiny, nbRencontres);
+                result = `Probabilité d'avoir trouvé un Shiny après ${nbRencontres} rencontres: ${(probaShiny * 100).toFixed(2)}%`;
+                break;
+
+            default:
+                result = 'Sélectionnez un type de calcul';
+        }
+
+        resultatQuick.textContent = result;
+        ajouterHistorique(`Pokémon ${currentQuickCalc}: ${result}`, '');
+    });
+
+    // Gestion du bouton de calcul Pokémon
+    pokemonBtn.addEventListener('click', calculatePokemon);
+
+    // Initialisation
+    ecran.textContent = "0";
+    quickCalcInputs.style.display = 'none';
 }); 
