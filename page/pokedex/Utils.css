@@ -1,0 +1,24 @@
+/* Bottom buttons right*/
+.bottom-buttons-right {
+  position: fixed;
+  bottom: 20px;
+  right: 25px;           /* Place le conteneur à gauche */
+  display: flex;
+  gap: 20px;
+  z-index: 1000;
+}
+
+.bottom-buttons-right button {
+  background-color: #8ffcff;
+  border: none;
+  padding: 12px 24px;
+  font-size: 16px;
+  cursor: pointer;
+  border-radius: 4px;
+  font-weight: bold;
+  transition: 0.2s;
+}
+
+.bottom-buttons-right button:hover {
+  background-color: #6fd6d6;
+}
