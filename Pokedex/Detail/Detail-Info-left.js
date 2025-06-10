@@ -47,10 +47,10 @@ async function DivInfo(data) {
 
     // Génération du HTML après résolution de la promesse
     statsDiv.innerHTML = `
-      <li><strong>Taille:</strong> ${data.height} dm</li>
+      <li><strong>Size:</strong> ${data.height} dm</li>
       <li><strong>XP Base:</strong> ${data.base_experience}</li>
-      <li><strong>Prochaine évolution:</strong> ${species[speciesNumber] != species[species.length] ? `<a href="detail.html?name=${species[speciesNumber]}">${species[speciesNumber]}</a>` : "Dernier Evolution"}</li>
-      <li><strong>Poids:</strong> ${data.weight} kg</li>
+      <li><strong>Next evolution:</strong> ${species[speciesNumber] != species[species.length] ? `<a href="detail.html?name=${species[speciesNumber]}">${species[speciesNumber]}</a>` : "Latest Evolution"}</li>
+      <li><strong>Weight:</strong> ${data.weight} kg</li>
     `;
   } catch (error) {
     console.error("Erreur dans DivInfo:", error);
