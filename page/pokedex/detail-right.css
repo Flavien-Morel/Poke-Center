@@ -59,6 +59,20 @@
   display: inline-block;
 }
 
+.locate-result {
+  background: #e8f5e9;
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 0.98rem;
+  color: #222;
+  font-weight: 500;
+  margin-bottom: 3px;
+  margin-right: 8px;
+  border: 1px solid #e0e0e0;
+  white-space: nowrap;
+  display: inline-block;
+}
+
 .move-badge .move-method {
   color: #888;
   font-size: 0.93em;
