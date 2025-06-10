@@ -1,4 +1,5 @@
-function InitDetailInfoRight(data) {
+function InitDetailInfoRight(data, FirstColor, SecondaryColor) {
+  GradientBorder(FirstColor, SecondaryColor);
   DivMouvement(data);
 }
 
@@ -18,7 +19,7 @@ function DivMouvement(data) {
     }
 }
 
- window.onload = function() {
+function GradientBorder(FirstColor, SecondaryColor) {
   const borders = document.getElementsByClassName('gradient-border');
   let position = 0;
   const speed = 0.5;
@@ -27,7 +28,7 @@ function DivMouvement(data) {
     position += speed;
     if (position > 80) position = 0;
     for (let i = 0; i < borders.length; i++) {
-      borders[i].style.background = `linear-gradient(135deg, #7AC74C , #A33EA1 , #7AC74C , #A33EA1 , #7AC74C , #A33EA1 )`;
+      borders[i].style.background = `linear-gradient(135deg, ${FirstColor} , ${SecondaryColor} , ${FirstColor} , ${SecondaryColor} , ${FirstColor} , ${SecondaryColor} )`;
       borders[i].style.backgroundSize = '300% 300%';
       borders[i].style.backgroundPosition = `${position}% 300%`;
     }
@@ -63,15 +64,3 @@ async function DivDescriptMouv(promise) {
         descriptionDiv.innerHTML = "<span class='poke-stat'>Aucune description disponible</span>";
     }
 }
-
-
-
-data.abilities.forEach(ability => {
-            console.log(ability);
-            const abilityName = ability.ability.name;
-            if (ability.is_hidden) {
-                 abilitiesDiv.innerHTML += `<span class="poke-ability hidden">${abilityName} (cachée)</span>`;
-            } else {
-                 abilitiesDiv.innerHTML += `<span class="poke-ability">${abilityName}</span>`;
-            }
-        });
