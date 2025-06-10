@@ -12,31 +12,62 @@
 <body>
     <h1>CALCULATRICE JAVASCRIPT</h1>
     <a class="nav" href="../index">ACCUEIL</a>
-    <hr>
+    <hr class="verticalee">
     <hr class="horizontal">
-    <script src="../../Calculatrice/app.js"></script>
-    
-    <div class="calculatrice">
+    <hr class="verticale-droite">
+    <script src="../../static/calculatrice.js" defer></script>
+
+    <div class="section historique">
+        <h2>Historique des Calculs</h2>
+        <div class="historique-content">
+        </div>
+    </div>
+
+    <div class="section calculatrice">
         <div class="ecran"></div>
         <div class="touches">
             <button class="bouton">c</button>
             <button class="bouton">(</button>
             <button class="bouton">)</button>
+            <button class="bouton">*</button>
             <button class="bouton">7</button>
             <button class="bouton">8</button>
             <button class="bouton">9</button>
-            <button class="bouton">*</button>
+            <button class="bouton">-</button>
             <button class="bouton">4</button>
             <button class="bouton">5</button>
             <button class="bouton">6</button>
-            <button class="bouton">-</button>
+            <button class="bouton">+</button>
             <button class="bouton">1</button>
             <button class="bouton">2</button>
             <button class="bouton">3</button>
-            <button class="bouton">+</button>
+            <button class="bouton">=</button>
             <button class="bouton">0</button>
             <button class="bouton">.</button>
-            <button class="bouton">=</button>
+        </div>
+    </div>
+
+    <!-- Section Pokémon -->
+    <div class="section pokemon">
+        <h2>Calculs Pokémon</h2>
+        <div class="pokemon-content">
+            <div class="pokemon-calc">
+                <h3>Calcul de Dégâts</h3>
+                <p>Attaque: <input type="number" id="attaque" placeholder="Attaque"></p>
+                <p>Défense: <input type="number" id="defense" placeholder="Défense"></p>
+                <p>Puissance: <input type="number" id="puissance" placeholder="Puissance"></p>
+                <button class="pokemon-btn">Calculer</button>
+                <p>Résultat: <span id="resultat-degats">0</span></p>
+            </div>
+            <div class="pokemon-calc">
+                <h3>Calcul de Stats</h3>
+                <p>Niveau: <input type="number" id="niveau" placeholder="Niveau"></p>
+                <p>Base: <input type="number" id="base" placeholder="Stat de base"></p>
+                <p>EV: <input type="number" id="ev" placeholder="EV"></p>
+                <p>IV: <input type="number" id="iv" placeholder="IV"></p>
+                <button class="pokemon-btn">Calculer</button>
+                <p>Résultat: <span id="resultat-stats">0</span></p>
+            </div>
         </div>
     </div>
 </body>
