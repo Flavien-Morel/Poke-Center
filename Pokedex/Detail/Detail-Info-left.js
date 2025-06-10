@@ -23,6 +23,7 @@ function ViewPokemonDetails(data) {
   DivAbilities(data);
   DivStats(data);
 
+  InitDetailInfoRight(data);
 }
 
 async function DivInfo(data) {

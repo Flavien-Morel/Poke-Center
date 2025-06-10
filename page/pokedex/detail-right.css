@@ -49,7 +49,6 @@
 
 .move-badge {
   background: #e8f5e9;
-  border-radius: 16px;
   padding: 6px 14px;
   font-size: 0.98rem;
   color: #222;
@@ -80,3 +79,42 @@
     border-radius: 0 0 0 0;
   }
 }
+
+
+    .gradient-border {
+      border-radius: 16px;
+      padding: 8px;
+      margin-bottom: 30px;
+      display: inline-block;
+      /* Ajouté pour la transition douce du dégradé */
+      transition: background-position 0.2s linear;
+    }
+    .gradient-border-inner {
+      border-radius: 12px;
+      background: #fff;
+      padding: 24px 16px 32px 16px;
+      min-width: 500px;
+      min-height: 120px;
+      box-sizing: border-box;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+    }
+
+        .pixel-title {
+      font-family: 'Press Start 2P', monospace, sans-serif;
+      font-size: 28px;
+      color: #111;
+      margin-bottom: 18px;
+      margin-top: 0;
+      text-align: center;
+      width: 100%;
+    }
+    .sous-ligne {
+      width: 95%;
+      height: 3px;
+      background: #eee;
+      border: none;
+      margin-bottom: 16px;
+    }
