@@ -9,12 +9,14 @@ function DivMouvement(data) {
     mouvemementDiv.innerHTML = ''; // Réinitialisation
 
     if (data.moves && data.moves.length > 0) {
+        html = '';
         data.moves.forEach(move => {
           //NameStat = ListNameStat[stat.stat.name] || stat.stat.name;
-          mouvemementDiv.innerHTML += `
+          html += `
           <span class="move-badge">${move.move.name}</span>
         `
         });
+        mouvemementDiv.innerHTML = html;
     } else {
         mouvemementDiv.innerHTML = "<span class='poke-stat'>No movement available</span>";
     }
@@ -111,12 +113,15 @@ function DivDescriptLocat(Version) {
     descriptionDiv.innerHTML = ''; // Réinitialisation
 
     ListVersion = Version.split(" ");
+
+    html = '';
     
     for (let i = 1; i < ListVersion.length; i++) {
       if (Version) {
-          descriptionDiv.innerHTML += `<p class="locate-result">${ListVersion[i]}</p>`;
+          html += `<p class="locate-result">${ListVersion[i]}</p>`;
       } else {
           descriptionDiv.innerHTML = "<span class='poke-stat'>Aucune version disponible</span>";
       }
     }
+    descriptionDiv.innerHTML = html;
 }

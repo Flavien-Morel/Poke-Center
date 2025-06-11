@@ -1,14 +1,13 @@
 // Load more Pokémon when reaching the bottom of the page
         // Display Pokémon from the global list
-function displayPokemonsFromList(pokemonListToDisplay, pokemonList) {
-    console.log(pokemonListToDisplay);
-    pokemonList.innerHTML = ''; // Réinitialiser la liste
-    pokemonListToDisplay.forEach(async (pokemon) => {
-        const pokemonData = await fetchPokemon_PokemonDetails(pokemon.url);
-        //console.log(pokemonData);
-        displayPokemon(pokemonData, pokemonList);
-    });
+async function displayPokemonsFromList(pokemonListToDisplay, pokemonList) {
+  pokemonList.innerHTML = '';
+  const pokemonDataArray = await Promise.all(
+    pokemonListToDisplay.map(pokemon => fetchPokemon_PokemonDetails(pokemon.url))
+  );
+  pokemonDataArray.forEach(pokemonData => displayPokemon(pokemonData, pokemonList));
 }
+
         
 // Display a Pokémon in the list (with duplicate check)
 function displayPokemon(pokemon, pokemonList) {
