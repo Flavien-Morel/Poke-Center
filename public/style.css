@@ -1,10 +1,14 @@
 body {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
   background: #c3cfe2;
-  font-family: 'Montserrat', Arial, sans-serif;
 }
 
 .pokemon-contact-container {
-  max-width: 400px;
+  width: 400px;
+  max-width: 95vw;
   margin: 48px auto;
   background: #fffbe6;
   border-radius: 16px;
@@ -105,3 +109,31 @@ body {
   box-shadow: 0 2px 8px rgba(0,0,0,0.10);
   z-index: 2;
 }
+
+@media (max-width: 600px) {
+  .pokemon-contact-container {
+    width: 98vw;
+    max-width: 99vw;
+    min-width: unset;
+    padding: 24px 4vw 16px 4vw;
+    font-size: 1.1em;
+  }
+  .pokemon-title {
+    font-size: 2em;
+  }
+  .pokeball-img {
+    margin: -53px auto 8px auto;
+  }
+  .pokemon-form input[type="email"],
+  .pokemon-form textarea {
+    width: 93%;
+    min-width: unset;
+    font-size: 1em;
+  }
+  .pokemon-btn {
+    width: 100%;
+    font-size: 1.1em;
+    padding: 16px 0;
+  }
+}
+
