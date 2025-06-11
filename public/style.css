@@ -1,5 +1,5 @@
 body {
-  background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+  background: #c3cfe2;
   font-family: 'Montserrat', Arial, sans-serif;
 }
 
@@ -63,7 +63,7 @@ body {
   margin-top: 16px;
   margin-left: 0; /* Bouton à gauche */
   box-shadow: 0 2px 8px rgba(234, 57, 70, 0.12);
-  transition: background 0.2s, transform 0.1s;
+  transition: 0.2s, transform 0.1s;
   display: block;
 }
 
