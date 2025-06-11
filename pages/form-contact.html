@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="fr">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<head>
+  <meta charset="UTF-8">
+  <title>Contact form</title>
+</head>
+<link rel="stylesheet" href="../static/form-contact.css">
+<body>
+  <div class="pokemon-contact-container">
+    <img src="../static/Picture/Pokebola-pokeball-png-0.png" alt="Pokéball" class="pokeball-img">
+    <h1 class="pokemon-title">Contact us!</h1>
+    <form id="contact-form" class="pokemon-form">
+      <label for="email">E-mail address</label>
+      <input type="email" id="email" name="email" required>
+      <label for="message">we message</label>
+      <textarea id="message" name="message" required></textarea>
+      <button type="submit" class="pokemon-btn">Send</button>
+      <div id="result"></div>
+    </form>
+  </div>
+
+  <script src="../Form-contact/app.js"></script>
+</body>
+</html>
