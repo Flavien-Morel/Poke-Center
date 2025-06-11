@@ -1,0 +1,18 @@
+input[type="email"],
+textarea {
+  min-width: 240px;     /* Largeur confortable */
+  min-height: 44px;     /* Hauteur minimale recommandée */
+  padding: 12px;        /* Espace intérieur pour faciliter la saisie */
+  margin-bottom: 16px;  /* Espacement entre les champs */
+  font-size: 1rem;
+  border-radius: 6px;   /* Optionnel : améliore l’ergonomie visuelle */
+}
+
+button {
+  min-width: 48px;
+  min-height: 48px;
+  margin-top: 16px;
+  font-size: 1rem;
+  border-radius: 6px;
+}
+  
