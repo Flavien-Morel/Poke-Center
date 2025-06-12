@@ -4,7 +4,7 @@
   padding: 44px 6vw 44px 54px;
   background: var(--card);
   min-width: 0;
-  min-height: 100vh;
+  height: 110vh;
   display: flex;
   flex-direction: column;
   justify-content: flex-start;

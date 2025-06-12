@@ -46,7 +46,7 @@ body {
   align-items: center;
   position: sticky;
   top: 0;
-  height: 100vh;
+  height: 110vh;
   background: var(--card);
   color: var(--text);
 }
@@ -78,7 +78,7 @@ body {
 .generation-label {
   position: relative;
   top: -4px;           /* Remonte de 4px */
-  margin-left: -21vh;
+  margin-left: -20vh;
   right: 0;            /* Ajustez si besoin pour l’alignement horizontal */
   font-weight: bold;   /* Met le texte en gras */
   float: right;        /* Place à droite dans la ligne */
