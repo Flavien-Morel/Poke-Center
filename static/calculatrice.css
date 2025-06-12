@@ -5,6 +5,13 @@
     font-style: normal;
 }
 
+@font-face {
+    font-family: 'Pokemon Classic';
+    src: url('../static/styles/fonts/Pokemon Classic.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+}
+
 * {
     box-sizing: border-box;
 }
@@ -29,7 +36,13 @@
 .historique h2 {
     text-align: center;
     margin-bottom: 20px;
+    -webkit-text-stroke: 1.5px #000000;
     color: #333;
+    font-family: 'Roboto Condensed', sans-serif;
+    font-size: 1em;
+    text-transform: uppercase;
+    letter-spacing: 4px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
 }
 
 .historique-content {
@@ -138,10 +151,14 @@
     text-align: center;
     margin-bottom: 20px;
     color: #333;
-    font-size: 1.8rem;
+    font-family: 'Pokemon Classic', sans-serif;
+    font-size: 1em;
     text-transform: uppercase;
-    letter-spacing: 1px;
-    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
+    letter-spacing: 4px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+    -webkit-text-stroke: 1.5px #000000;
+    font-weight: bold;
+    transform: scale(1.1, 1.2);
 }
 
 .pokemon-content {
@@ -184,10 +201,13 @@
     color: #1976d2;
     margin-bottom: 20px;
     text-align: center;
-    font-size: 1.4rem;
-    font-weight: 600;
+    font-family: 'Pokemon Classic', sans-serif;
+    font-size: 1.2em;
+    font-weight: bold;
     text-transform: uppercase;
-    letter-spacing: 0.5px;
+    letter-spacing: 2px;
+    -webkit-text-stroke: 1px #000000;
+    transform: scale(1.1, 1.2);
 }
 
 .pokemon-calc p {
@@ -221,12 +241,14 @@
     border-radius: 8px;
     cursor: pointer;
     margin: 15px 0;
-    font-size: 1.1rem;
-    font-weight: 600;
+    font-family: 'Pokemon Classic', sans-serif;
+    font-size: 1.1em;
+    font-weight: bold;
     text-transform: uppercase;
-    letter-spacing: 0.5px;
+    letter-spacing: 2px;
     transition: all 0.3s ease;
     box-shadow: 0 4px 6px rgba(25, 118, 210, 0.2);
+    -webkit-text-stroke: 2px #ffffff;
 }
 
 .pokemon-btn:hover {
@@ -256,10 +278,12 @@
     border-radius: 8px;
     cursor: pointer;
     transition: all 0.3s ease;
-    font-size: 0.95rem;
-    font-weight: 600;
+    font-family: 'Pokemon Classic', sans-serif;
+    font-size: 0.95em;
+    font-weight: bold;
     text-align: center;
     box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    -webkit-text-stroke: 0.5px #000000;
 }
 
 .quick-calc-btn:hover {
