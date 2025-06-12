@@ -17,11 +17,12 @@
 
   <div class="pokedex-layout">
     <div class="left-panel" id ="backround-left-panel">
+      <label for="generationSelector" class="generation-label">Génération :</label>
       <div class="selector-row">
-        <select id="generationSelector" class="form-selector"></select>
-        <label class="shiny-checkbox-label" for="shinyCheckbox">
-          <input type="checkbox" id="shinyCheckbox" class="shiny-checkbox">
-          Shiny
+          <select id="generationSelector" class="form-selector" name="generation"></select>
+        <label class="shiny-checkbox-label">
+          <input type="checkbox" class="shiny-checkbox" name="shiny" id="shinyCheckbox" />
+          shiny
         </label>
       </div>
       <img class="pokemon-img" id="pokemonImage" src="" alt="Pas d'image">
@@ -52,54 +53,15 @@
         <div id="Description-Locate"> </div>
       </div>
     </div>
-      <!--<div>
-        <h2 class="section-title">Objets tenus</h2>
-        <div class="held-items">Aucun</div>
-      </div>
-      <div>
-        <h2 class="section-title">Versions de jeux</h2>
-        <div class="versions-list">
-          <span class="version-badge">Red (153)</span>
-          <span class="version-badge">Blue (153)</span>
-          <span class="version-badge">Yellow (153)</span>
-          <span class="version-badge">Gold (1)</span>
-          <span class="version-badge">Silver (1)</span>
-          <span class="version-badge">Crystal (1)</span>
-          <span class="version-badge">Ruby (1)</span>
-          <span class="version-badge">Sapphire (1)</span>
-          <span class="version-badge">Emerald (1)</span>
-          <span class="version-badge">FireRed (1)</span>
-          <span class="version-badge">LeafGreen (1)</span>
-          <span class="version-badge">Diamond (1)</span>
-          <span class="version-badge">Pearl (1)</span>
-          <span class="version-badge">Platinum (1)</span>
-          <span class="version-badge">HeartGold (1)</span>
-          <span class="version-badge">SoulSilver (1)</span>
-          <span class="version-badge">Black (1)</span>
-          <span class="version-badge">White (1)</span>
-          <span class="version-badge">Black-2 (1)</span>
-          <span class="version-badge">White-2 (1)</span>
-        </div>
-      </div>
-      <div>
-        <h2 class="section-title">Mouvements</h2>
-        <div class="moves-list">
-          <span class="move-badge">Razor Wind <span class="move-method">(œuf, Gold-Silver/Crystal)</span></span>
-          <span class="move-badge">Swords Dance <span class="move-method">(machine/tutor, Multi-gen)</span></span>
-          <span class="move-badge">Cut <span class="move-method">(machine, Multi-gen)</span></span>
-          <span class="move-badge">Bind <span class="move-method">(tutor, Multi-gen)</span></span>
-          <span class="move-badge">Vine Whip <span class="move-method">(level-up, Multi-gen)</span></span>
-        </div>
-      </div>-->
     </div>
   </div>
-    <script src="../../Pokedex/app.js" defer></script>
-    <script src="../../Pokedex/FetchPokemon.js" defer></script>
-    <script src="../../Pokedex/Display.js" defer></script>
-    <script src="../../Pokedex/Utils.js" defer></script>
-    <script src="../../Pokedex/Detail/Detail-Sprite.js" defer></script>
-    <script src="../../Pokedex/Detail/Detail-Info-right.js" defer></script>
-    <script src="../../Pokedex/Detail/Detail-Info-left.js" defer></script>
+    <script src="../../Pokedex/app.js"></script>
+    <script src="../../Pokedex/FetchPokemon.js"></script>
+    <script src="../../Pokedex/Display.js"></script>
+    <script src="../../Pokedex/Utils.js"></script>
+    <script src="../../Pokedex/Detail/Detail-Sprite.js"></script>
+    <script src="../../Pokedex/Detail/Detail-Info-right.js"></script>
+    <script src="../../Pokedex/Detail/Detail-Info-left.js"></script>
 </body>
 <div class="bottom-buttons-right">
   <button onclick="window.location.href='Pokedex.html'">Calculatrice</button>

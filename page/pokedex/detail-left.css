@@ -75,6 +75,18 @@ body {
   transition: border 0.2s;
 }
 
+.generation-label {
+  position: relative;
+  top: -4px;           /* Remonte de 4px */
+  margin-left: -21vh;
+  right: 0;            /* Ajustez si besoin pour l’alignement horizontal */
+  font-weight: bold;   /* Met le texte en gras */
+  float: right;        /* Place à droite dans la ligne */
+  /* Optionnel : pour un alignement parfait selon le contexte */
+  /* display: inline-block; */
+}
+
+
 .shiny-checkbox-label {
   color: #fff;
   font-weight: 600;
