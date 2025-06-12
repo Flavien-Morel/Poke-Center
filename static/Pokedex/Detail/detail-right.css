@@ -50,7 +50,7 @@
   margin-bottom: 16px;
 }
 
-.moves-list {
+.detail-list {
   max-height: 180px;
   overflow-y: auto;
   padding-right: 6px;
