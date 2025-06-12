@@ -1,0 +1,82 @@
+/* styles.css */
+h1 {
+    margin: 0;
+    color: #333;
+}
+
+input, select {
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 16px;
+}
+
+.pokemon-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 66px;
+    padding: 20px;
+    max-width: 890px;
+    margin: auto;
+}
+
+.pokemon {
+    text-align: center;
+    transition: transform 0.2s;
+    
+    border-radius: 16px;
+    width: 220px;
+    padding: 24px 0 12px 0;
+    box-shadow: 0 4px 16px 0 rgba(0,0,0,0.3);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+.pokemon-image {
+    background: #e6e6e6;
+    border-radius: 50%;
+    width: 120px;
+    height: 120px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 16px;
+}
+
+
+.pokemon:hover {
+    transform: scale(1.05);
+    cursor: pointer;
+}
+
+.pokemon-image img {
+    width: 80px;
+    height: 80px;
+    image-rendering: smooth;
+}
+
+.pokemon-title {
+  color: black;
+  font-size: 1.3rem;
+  font-weight: 500;
+  letter-spacing: 1px;
+  margin-top: 10px;
+  margin-bottom: 20px;
+}
+
+button {
+    background-color: #ff6600;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    font-size: 16px;
+    border-radius: 5px;
+    cursor: pointer;
+    margin-bottom: 20px;
+}
+
+button:hover {
+    background-color: #cc5500;
+}

@@ -1,0 +1,223 @@
+.left-panel {
+  width: 340px;
+  min-width: 240px;
+  border-radius: 0 0 36px 0;
+  box-shadow: 4px 0 24px var(--shadow);
+  padding: 36px 24px 24px 32px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  height: 110vh;
+  background: var(--card);
+  color: var(--text);
+}
+
+.left-panel h1 {
+  margin-bottom: 4px;
+  font-size: 2.1rem;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  text-shadow: 1px 1px 4px rgba(0,0,0,0.13);
+  text-align: center;
+  margin-top: auto;
+}
+
+.generation-label {
+  position: relative;
+  top: -4px;           
+  margin-left: -20vh;
+  right: 0;            
+  font-weight: bold;   
+  float: right;        
+}
+
+.selector-row {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.form-selector {
+  width: 70%;
+  padding: 7px 10px;
+  border-radius: 12px;
+  border: 1.5px solid var(--accent);
+  background: #fff;
+  color: #333;
+  font-size: 1.03rem;
+  font-weight: 600;
+  outline: none;
+  box-shadow: 0 2px 8px var(--shadow);
+  cursor: pointer;
+  transition: border 0.2s;
+}
+
+.shiny-checkbox-label {
+  color: #fff;
+  font-weight: 600;
+  font-size: 1.01rem;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin-bottom: 0;
+  cursor: pointer;
+  user-select: none;
+  white-space: nowrap;
+}
+
+.shiny-checkbox {
+  accent-color: var(--accent);
+  width: 18px;
+  height: 18px;
+  margin: 0;
+}
+
+.pokemon-img {
+  width: 210px;
+  max-width: 100%;
+  height: auto;
+  border-radius: 20px;
+  box-shadow: 0 6px 24px var(--shadow);
+  background: #fff;
+  border: 4px solid var(--accent);
+  margin-bottom: 12px;
+  transition: box-shadow 0.2s;
+}
+
+.poke-id {
+  background: var(--accent);
+  color: #222;
+  font-weight: bold;
+  display: inline-block;
+  padding: 5px 16px;
+  border-radius: 18px;
+  font-size: 1.05rem;
+  margin-bottom: 16px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.08);
+  text-align: center;
+}
+
+/*Poke-info-list Start*/
+.poke-info-list {
+  width: 100%;
+  list-style: none;
+  font-size: 1.04rem;
+  color: #fff;
+  line-height: 1.7;
+}
+
+.poke-info-list li {
+  margin-bottom: 9px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.poke-info-list li strong,
+.poke-info-list a {
+  color: #fff;
+  font-weight: 600;
+}
+
+.poke-info-list li strong {
+  min-width: 190px;
+  display: inline-block;
+}
+
+.poke-info-list a {
+  text-decoration: underline dotted;
+  font-weight: 500;
+}
+/*Poke-info-list End*/
+
+.poke-cries {
+  margin-top: 12px;
+  display: flex;
+  gap: 10px;
+}
+
+.poke-cries audio {
+  width: 105px;
+  background: #fff;
+  border-radius: 8px;
+}
+
+.underline {
+  text-decoration: underline;
+}
+
+.poke-abilities {
+  margin-top: 14px;
+  margin-bottom: 10px;
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.poke-ability {
+  background: #fff5;
+  border-radius: 14px;
+  padding: 5px 13px;
+  font-size: 0.98rem;
+  font-weight: 600;
+  border: 1px solid #fff4;
+}
+
+.poke-ability.hidden {
+  background: rgba(255,255,255,0.13);
+  color: #333;
+  font-style: italic;
+}
+
+.poke-stats {
+  width: 100%;
+  margin: 18px 0 10px 0;
+  color: #fff;
+}
+
+.poke-stat-row {
+  display: flex;
+  align-items: center;
+  margin-bottom: 7px;
+  font-size: 0.98rem;
+}
+
+.poke-stat-label {
+  width: 60px;
+  font-weight: 600;
+  text-shadow: 0 1px 2px #0002;
+  letter-spacing: 0.5px;
+}
+
+.poke-stat-bar-bg {
+  flex: 1;
+  background: #fff3;
+  border-radius: 8px;
+  margin: 0 8px;
+  height: 14px;
+  overflow: hidden;
+  box-shadow: 0 1px 4px #0001;
+}
+
+.poke-stat-bar {
+  display: block;
+  background: var(--stat-PV);
+  width: 45%;
+  height: 100%;
+  border-radius: 8px;
+  transition: width 0.5s;
+  box-shadow: 0 1px 4px #0002;
+}
+
+.poke-stat-value {
+  min-width: 28px;
+  text-align: right;
+  font-weight: 700;
+  text-shadow: 0 1px 2px #0002;
+}
+

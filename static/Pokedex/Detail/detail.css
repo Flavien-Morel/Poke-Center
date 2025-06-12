@@ -1,0 +1,91 @@
+:root {
+  --accent: #97F9F9;
+  --bg: #F8F8F8;
+  --card: #FFFFFF;
+  --text: #222;
+  --shadow: rgba(0,0,0,0.12);
+  --stat-PV: #FF5959;
+  --stat-ATK: #F5AC78;
+  --stat-DEF: #FAE078;
+  --stat-SpA: #9DB7F5;
+  --stat-SpD: #A7DB8D;
+  --stat-VIT: #FA92B2;
+}
+
+/* Reset global */
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+}
+
+.pokedex-layout {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  justify-content: center;
+  min-height: 100vh;
+  width: 100vw;
+  gap: 0;
+}
+
+/* Responsive */
+@media (max-width: 899px) {
+  .pokedex-layout {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .left-panel {
+    order: 1;
+    width: 100%;
+    max-width: 100vw;
+    position: relative;
+    height: auto;
+    border-radius: 0;
+  }
+  .main-content {
+    order: 2;
+    width: 100%;
+    max-width: 100vw;
+  }
+  .right-panel {
+    order: 3; /* Met la right-panel tout en bas */
+    width: 100%;
+    max-width: 100vw;
+    height: auto; /* Important pour éviter les débordements */
+    min-height: 0;
+    max-height: none;
+    overflow: visible;
+    margin-bottom: -150%;
+    border-top-right-radius: 0;
+    border-bottom-right-radius: 0;
+  }
+  .moves-list {
+    max-height: 150px; /* ou auto */
+    overflow-y: auto;
+  }
+}
+
+
+@media (max-width: 899px) {
+  .poke-stats { font-size: 0.93rem; }
+  .poke-stat-label { width: 44px; }
+  .poke-stat-value { min-width: 20px; }
+  .pokemon-img { width: 80px; }
+  .selector-row { flex-direction: column; gap: 4px; align-items: stretch; }
+  .form-selector { width: 100%; }
+}
+
+@media (max-width: 899px) {
+  .right-panel {
+    padding: 24px 2vw 24px 2vw;
+    border-radius: 0 0 0 0;
+  }
+}

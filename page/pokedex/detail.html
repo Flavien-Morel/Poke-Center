@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pokémon Details</title>
+    <link rel="stylesheet" href="../../static/Pokedex/Detail/detail.css" >
+    <link rel="stylesheet" href="../../static/Pokedex/Detail/detail-left.css" >
+    <link rel="stylesheet" href="../../static/Pokedex/Detail/detail-right.css">
+    <link rel="stylesheet" href="../../static/Pokedex/Utils.css">
+</head>
+<body>
+    <header>
+        <h1>Pokemon Details</h1>
+    </header>
+
+  <div class="pokedex-layout">
+    <div class="left-panel" id ="backround-left-panel">
+      <label for="generationSelector" class="generation-label">Generation :</label>
+      <div class="selector-row">
+          <select id="generationSelector" class="form-selector" name="generation"></select>
+        <label class="shiny-checkbox-label">
+          <input type="checkbox" class="shiny-checkbox" name="shiny" id="shinyCheckbox" />
+          shiny
+        </label>
+      </div>
+      <img class="pokemon-img" id="pokemonImage" src="" alt="Pas d'image">
+      <h1 id="pokemon-name"></h1>
+      <div class="poke-id" id="pokemon-id"></div>
+      <ul class="poke-info-list" id="pokemon-info"></ul>
+      <div class="poke-cries" id="pokemon-cries"></div>
+      <h1 class="underline">Statistic</h1>
+      <div class="poke-abilities" id="pokemon-abilities"></div>
+      <div class="poke-stats" id="pokemon-stats"></div>
+    </div>
+    <div class="right-panel">
+      <div class="gradient-border">
+        <div class="gradient-border-inner">
+          <h1 class="pixel-title">Movement</h1>
+          <hr class="subline"></hr>
+          <div class="detail-list" id="moves-list"></div>
+          <hr class="subline">
+          <div id="Description-Move"> </div>
+        </div>
+      </div>
+      <div class="gradient-border">
+      <div class="gradient-border-inner">
+        <h1 class="pixel-title">Location</h1>
+        <hr class="subline">
+        <div class="detail-list" id="location-list"></div>
+        <hr class="subline">
+        <div id="Description-Locate"> </div>
+      </div>
+    </div>
+    </div>
+  </div>
+    <script src="../../Pokedex/app.js"></script>
+    <script src="../../Pokedex/Pokedex/FetchPokemon.js"></script>
+    <script src="../../Pokedex/Utils.js"></script>
+    <script src="../../Pokedex/Detail/Detail-Sprite.js"></script>
+    <script src="../../Pokedex/Detail/Detail-Info-right.js"></script>
+    <script src="../../Pokedex/Detail/Detail-Info-left.js"></script>
+</body>
+<div class="bottom-buttons-right">
+  <button onclick="window.location.href='Pokedex.html'">Calculatrice</button>
+  <button onclick="window.location.href='Pokedex.html'">Contact</button>
+</div>
+
+
+</html>
