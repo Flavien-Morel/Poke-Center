@@ -9,12 +9,6 @@ async function fetchPokemons(url) {
     }
 }
 
-// Fetch* *Utils
-async function fetchPokemonResponse(url) {
-    const response = await fetch(url);
-    return await response.json();
-}
-
 // Fetch and populate type filter
 async function fetchTypes(TYPE_API_URL, typeFilter) {
     const data = await fetchPokemonResponse(TYPE_API_URL);
@@ -39,11 +33,13 @@ async function fetchPokemonDetailPage() {
     
         const data = await response.json();
 
-        ViewPokemonDetails(data);
+        const { FirstColor, SecondaryColor } = TypeColors(data);
+
+        InitDetailInfoLeft(data, FirstColor, SecondaryColor);
+        InitDetailInfoRight(data, FirstColor, SecondaryColor);
     
     } catch (error) {
         console.error("Erreur lors de la récupération des données :", error);
-        // Optionnel : Afficher un message d'erreur à l'utilisateur sur la page
-        //document.getElementById('pokemon-name').textContent = "Erreur lors de la récupération des données";
+        document.getElementById('pokemon-name').textContent = "Erreur lors de la récupération des données";
     }
 }

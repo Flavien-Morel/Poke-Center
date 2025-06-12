@@ -1,6 +1,8 @@
+//List Option Version Sprite
 function Version(versions) {
   const Versions = [];
 
+  //Recup Version/Link Sprite
   for (const genKey in versions) {
     const gen = versions[genKey];
     for (const versionKey in gen) {
@@ -10,6 +12,7 @@ function Version(versions) {
     }
   }
 
+  //Version Complement
   Versions.push(
     { name: "Let's Go Pikachu/Eevee", key: "other/official-artwork" },
     { name: "Sword/Shield", key: "other/official-artwork" },
@@ -18,29 +21,31 @@ function Version(versions) {
     { name: "Official-artwork", key: "official-artwork" }
   );
 
-  function formatPokemonTitle(str) {
+  //Format Name Version
+ function formatPokemonTitle(str) {
     if (!str.includes('-')) {
-      // Pas de tiret : majuscule au début
+      // No dash: capitalize the first letter
       return str.charAt(0).toUpperCase() + str.slice(1);
     }
-    // Découper sur les tirets
+    // Split on dashes
     const parts = str.split('-');
     const mid = Math.floor(parts.length / 2);
 
-    // Première moitié
+    // First half
     const first = parts.slice(0, mid).map(
       w => w.charAt(0).toUpperCase() + w.slice(1)
     ).join(' ');
 
-    // Deuxième moitié
+    // Second half
     const second = parts.slice(mid).map(
       w => w.charAt(0).toUpperCase() + w.slice(1)
     ).join(' ');
 
-    // Assembler avec le slash
+    // Combine with a slash
     return first + '/' + second;
   }
 
+  //View Version Option List
   Versions.forEach(version => {
     const option = document.createElement('option');
     option.value = version.key;
@@ -51,13 +56,12 @@ function Version(versions) {
 
 let pokemonId = null
 
-// Génération dynamique du menu
+// Generate Menu Dynamque
 const generationSelector = document.getElementById('generationSelector');
 const shinyCheckbox = document.getElementById('shinyCheckbox');
 const pokemonImage = document.getElementById('pokemonImage');
-//const pokemonId = 1; // Bulbasaur
 
-// Fonction pour trouver l'URL du sprite selon la version et le shiny
+//Recup url Sprite
 function getSpriteURL(versionKey, shiny) {
 
   if (versionKey === "official-artwork") {
@@ -82,16 +86,18 @@ function getSpriteURL(versionKey, shiny) {
     : `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/home/${pokemonId}.png`;
 }
 
+//Management Sprite Choice
 function updateImage() {
-  console.log("Updating image...");
   const versionKey = generationSelector.value;
   shinyVerifive(shinyCheckbox, versionKey);
   pokemonImage.src = getSpriteURL(versionKey, shinyCheckbox.checked);
 }
 
+//Detect Choice Version
 generationSelector.addEventListener('change', updateImage);
 shinyCheckbox.addEventListener('change', updateImage);
 
+//Init Sprite
 function updateImageInit(dataId) {
     generationSelector.value = "official-artwork";
     shinyCheckbox.checked = false;
@@ -99,13 +105,13 @@ function updateImageInit(dataId) {
     updateImage();
 }
 
+//Deactivating Buttom Shiny
 function shinyVerifive(shinyCheckbox, versionKey) {
-   // Désactive le bouton shiny pour certaines versions
   if (versionKey === "generation-i/red-blue" ||
       versionKey === "generation-i/yellow"
   ) {
     shinyCheckbox.disabled = true;
-    shinyCheckbox.checked = false; // Optionnel : décocher si désactivé
+    shinyCheckbox.checked = false;
   } else {
     shinyCheckbox.disabled = false;
   }

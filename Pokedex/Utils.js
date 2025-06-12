@@ -1,3 +1,4 @@
+//List Color
 const typeColors = {
     normal:   '#A8A77A',
     fire:     '#EE8130',
@@ -20,17 +21,24 @@ const typeColors = {
     bird:     '#A98FF3'
 };
 
+//Recup Color Specie
 function TypeColors(pokemon) {
-    // Fonction utilitaire pour récupérer la couleur avec fallback
+    // Conv type en color
     const getColor = type => typeColors[type] || 'white';
     
-    // Récupération des types avec fallback sur FirstType si SecondType absent
+    // Recup First and Secondary Specie
     const FirstType = pokemon.types[0].type.name;
     const SecondaryType = pokemon.types[1]?.type.name || FirstType;
     
-    // Récupération des couleurs correspondantes
+    // Recup First and Secondary Color Specie
     const FirstColor = getColor(FirstType);
     const SecondaryColor = getColor(SecondaryType);
 
     return { FirstColor, SecondaryColor };
+}
+
+// Fetch Response
+async function fetchPokemonResponse(url) {
+    const response = await fetch(url);
+    return await response.json();
 }

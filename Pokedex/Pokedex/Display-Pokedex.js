@@ -1,5 +1,6 @@
 // Load more Pokémon when reaching the bottom of the page
-        // Display Pokémon from the global list
+
+// Display Pokémon from the global list
 async function displayPokemonsFromList(pokemonListToDisplay, pokemonList) {
   pokemonList.innerHTML = '';
   const pokemonDataArray = await Promise.all(
@@ -11,24 +12,27 @@ async function displayPokemonsFromList(pokemonListToDisplay, pokemonList) {
         
 // Display a Pokémon in the list (with duplicate check)
 function displayPokemon(pokemon, pokemonList) {
-    // Vérifie si le Pokémon est déjà affiché
+    // Verifive with duplicate check
     if (document.querySelector(`.pokemon[data-name="${pokemon.name}"]`)) {
         return;
     }
     
+    //Recup Color Specie
     const { FirstColor, SecondaryColor } = TypeColors(pokemon);
 
     const div = document.createElement('div');
     div.classList.add('pokemon');
-    div.setAttribute('data-name', pokemon.name); // Ajoute un attribut pour identifier le Pokémon
+    div.setAttribute('data-name', pokemon.name); // add attribute name pokemon
     
-    // Ajoute le style inline pour le background dynamique
+    //Backround Pokemon Pokedex 
     div.style.background = `linear-gradient(135deg, ${FirstColor} 0% 50%, ${SecondaryColor} 50% 100%)`;
 
+    //Detect redirection Detail
     div.onclick = () => {
         window.location.href = 'detail.html?name=' + pokemon.name;
     };
 
+    //View conteneur Pokemon
     div.innerHTML = `
         <div class="pokemon-image">
             <img src="${pokemon.sprites.front_default}" alt="Image non disponibale">

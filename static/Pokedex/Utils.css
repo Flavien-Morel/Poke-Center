@@ -1,8 +1,25 @@
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f8f8f8;
+    text-align: center;
+    margin: 0;
+    padding: 0;
+}
+
+header {
+    background-color: #97F9F9;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+
 /* Bottom buttons right*/
 .bottom-buttons-right {
   position: fixed;
   bottom: 20px;
-  right: 25px;           /* Place le conteneur à gauche */
+  right: 25px;
   display: flex;
   gap: 20px;
   z-index: 1000;

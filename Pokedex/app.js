@@ -1,23 +1,24 @@
-//declarate API
+//Link Type API
 const API_URL = 'https://pokeapi.co/api/v2/pokemon?&limit=1302';
 const TYPE_API_URL = 'https://pokeapi.co/api/v2/type';
 
-//Verifive execution html
+
+//===========Pokedex=========//
+//Verifive execution Page 
 if (typeof window !== 'undefined' && typeof document !== 'undefined') {
 
     //wait for the script to load
     document.addEventListener('DOMContentLoaded', () => {
 
-        
+        //Recup Id Pokedex
         const pokemonList = document.getElementById('pokemon-list');
         const searchInput = document.getElementById('search');
         const typeFilter = document.getElementById('type-filter');
-        let allPokemons = []; // Variable globale pour stocker tous les Pokémon
 
         // Search Pokémon by name
         searchInput?.addEventListener('input', () => {
           const query = searchInput.value.toLowerCase();
-          // Récupère la valeur du filtre type si besoin
+          // Recup Value Filtre
           const type = typeFilter?.value || null;
           Filter(pokemonList, type, query);
         });
@@ -30,18 +31,13 @@ if (typeof window !== 'undefined' && typeof document !== 'undefined') {
             Filter(pokemonList, type)
         });
 
-        // Appel unique de fetchPokemonDetailPage
+        //Init Detail
         fetchPokemonDetailPage();
 
-        // Initial fetch calls
-        //fetchPokemons(API_URL, pokemonList);
-        Filter(pokemonList, null); // Display all Pokémon initially
+        // Initial All Pokemon
+        Filter(pokemonList, null);
 
-        fetchTypes(TYPE_API_URL, typeFilter).then(() => {
-            console.log('Types fetched and populated');
-        });
+        //Init Filtre
+        fetchTypes(TYPE_API_URL, typeFilter)
     });
 }
-
-// Export functions only for testing purposes in Node.js
-typeof module !== 'undefined' && (module.exports = { fetchPokemons, fetchPokemonDetailPage, fetchTypes, Filter });

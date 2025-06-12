@@ -1,51 +1,48 @@
-function ViewPokemonDetails(data) {
-  // Initialisation
-  Version(data.sprites.versions);
-
-  updateImageInit(data.id);
-  
-
-
-  const { FirstColor, SecondaryColor } = TypeColors(data);
-
-  // Ajoute le style inline pour le background dynamique
+//Init
+function InitDetailInfoLeft(data, FirstColor, SecondaryColor) {
+  //Background dynamique Left
   const LeftPanel = document.getElementById('backround-left-panel');
-  // Vérifie si LeftPanel existe avant d'appliquer le style
   LeftPanel.style.background = `linear-gradient(135deg, ${FirstColor} 20%, ${SecondaryColor})`;
 
-  // Nom du Pokémon
+  //Sprite
+  Version(data.sprites.versions);
+  updateImageInit(data.id);
+
+  // Name Pokemon
   document.getElementById('pokemon-name').textContent = data.name;
   document.getElementById('pokemon-id').textContent = "#" + data.id;
 
+  //Detail-info
   DivInfo(data); 
   DivCries(data);
 
+  //Statistic
   DivAbilities(data);
   DivStats(data);
 
   InitDetailInfoRight(data, FirstColor, SecondaryColor);
 }
 
+//===========Info Pokemon=========//
+
+//View Info Pokemon
 async function DivInfo(data) {
   const statsDiv = document.getElementById('pokemon-info');
-  statsDiv.innerHTML = ''; // Réinitialisation
+  statsDiv.innerHTML = '';
 
   try {
-    // Récupération asynchrone des espèces
+    // Recup Specie
     const LinkEvolution = await fetchPokemonResponse(data.species.url);
     const species = await ListSpecies(fetchPokemonResponse(LinkEvolution.evolution_chain.url));
     let speciesNumber = 3;
 
+    //Verifive Next Pokemon
     for (let i = 0; i < species.length; i++) {
       if (data.name === species[i]) {
-        speciesNumber = i + 1; // Formatage avec des zéros
+        speciesNumber = i + 1; // Formatting with zeros
       }
-      console.log(speciesNumber);
     }
 
-    console.log(species);
-
-    // Génération du HTML après résolution de la promesse
     statsDiv.innerHTML = `
       <li><strong>Size:</strong> ${data.height} dm</li>
       <li><strong>XP Base:</strong> ${data.base_experience}</li>
@@ -58,13 +55,15 @@ async function DivInfo(data) {
   }
 }
 
+//Recup List SPecie
 function ListSpecies(responsePromise) {
   return responsePromise
     .then(data => {
       if (!data?.chain) throw new Error("Chaîne d'évolution introuvable");
       
       const speciesNames = [];
-      
+
+      //Filtre Specie
       const traverse = (chain) => {
         if (!chain?.species?.name) return;
         speciesNames.push(chain.species.name);
@@ -80,10 +79,10 @@ function ListSpecies(responsePromise) {
     });
 }
 
-
+//View Crie
 function DivCries(data) {
   const cries = document.getElementById('pokemon-cries');
-  cries.innerHTML = ''; // Réinitialiser le contenu
+  cries.innerHTML = '';
 
   cries.innerHTML = `
       <audio controls src="${data.cries.latest}"></audio>
@@ -91,14 +90,17 @@ function DivCries(data) {
     `;
 }
 
+//===========Statistique=========//
+
+//View Abilities
 function DivAbilities(data) {
     const abilitiesDiv = document.getElementById('pokemon-abilities');
-    abilitiesDiv.innerHTML = ''; // Réinitialisation
+    abilitiesDiv.innerHTML = '';
 
     if (data.abilities && data.abilities.length > 0) {
         data.abilities.forEach(ability => {
-            console.log(ability);
             const abilityName = ability.ability.name;
+            //Verifive hidden ability
             if (ability.is_hidden) {
                  abilitiesDiv.innerHTML += `<span class="poke-ability hidden">${abilityName} (cachée)</span>`;
             } else {
@@ -110,6 +112,7 @@ function DivAbilities(data) {
     }
 }
 
+//Name Stat
 const ListNameStat = {
   "hp": "PV",
   "attack": "ATK",
@@ -119,9 +122,10 @@ const ListNameStat = {
   "speed": "VIT"
 };
 
+//View Stat
 function DivStats(data) {
     const statsDiv = document.getElementById('pokemon-stats');
-    statsDiv.innerHTML = ''; // Réinitialisation
+    statsDiv.innerHTML = '';
 
     if (data.stats && data.stats.length > 0) {
         data.stats.forEach(stat => {
@@ -137,7 +141,8 @@ function DivStats(data) {
     } else {
         statsDiv.innerHTML = "<span class='poke-stat'>Aucune statistique disponible</span>";
     }
-    
+  
+  //animation Stat
   document.querySelectorAll('.poke-stat-bar').forEach(bar => {
     const width = bar.style.width;
     bar.style.width = '0';
