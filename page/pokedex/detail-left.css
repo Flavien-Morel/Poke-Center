@@ -28,6 +28,7 @@ body {
 
 .pokedex-layout {
   display: flex;
+  flex-direction: row;
   align-items: flex-start;
   justify-content: center;
   min-height: 100vh;
@@ -260,39 +261,39 @@ body {
 }
 
 /* Responsive */
-@media (max-width: 1000px) {
+@media (max-width: 899px) {
+  .pokedex-layout {
+    flex-direction: column;
+    align-items: stretch;
+  }
   .left-panel {
-    flex-direction: row;
+    order: 1;
     width: 100%;
-    min-width: 0;
     max-width: 100vw;
-    height: auto;
-    border-radius: 0 0 36px 36px;
-    padding: 24px 14px 18px 14px;
     position: static;
+    height: auto;
+    border-radius: 0;
   }
-  .pokemon-img {
-    width: 100px;
-    margin-right: 22px;
-    margin-bottom: 0;
+  .main-content {
+    order: 2;
+    width: 100%;
+    max-width: 100vw;
   }
-  .selector-row {
-    width: auto;
+  .right-panel {
+    order: 3; /* Met la right-panel tout en bas */
+    width: 100%;
+    max-width: 100vw;
+    height: auto; /* Important pour éviter les débordements */
+    min-height: 0;
+    max-height: none;
+    overflow: visible;
+    margin-bottom: -150%;
+    border-top-right-radius: 0;
+    border-bottom-right-radius: 0;
   }
-  .poke-id {
-    font-size: 1rem;
-    padding: 4px 12px;
-  }
-  .poke-info-list {
-    font-size: 0.98rem;
+  .moves-list {
+    max-height: 150px; /* ou auto */
+    overflow-y: auto;
   }
 }
 
-@media (max-width: 600px) {
-  .poke-stats { font-size: 0.93rem; }
-  .poke-stat-label { width: 44px; }
-  .poke-stat-value { min-width: 20px; }
-  .pokemon-img { width: 80px; }
-  .selector-row { flex-direction: column; gap: 4px; align-items: stretch; }
-  .form-selector { width: 100%; }
-}
