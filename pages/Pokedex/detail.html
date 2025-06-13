@@ -5,10 +5,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Pokémon Details</title>
-  <link rel="stylesheet" href="../../static/Pokedex/Detail/detail.css">
-  <link rel="stylesheet" href="../../static/Pokedex/Detail/detail-left.css">
-  <link rel="stylesheet" href="../../static/Pokedex/Detail/detail-right.css">
-  <link rel="stylesheet" href="../../static/Pokedex/Utils.css">
+  <link rel="stylesheet" href="../../static/styles/Pokedex/Detail/detail.css">
+  <link rel="stylesheet" href="../../static/styles/Pokedex/Detail/detail-left.css">
+  <link rel="stylesheet" href="../../static/styles/Pokedex/Detail/detail-right.css">
+  <link rel="stylesheet" href="../../static/styles/Pokedex/Utils.css">
 </head>
 
 <body>
@@ -57,11 +57,11 @@
       </div>
     </div>
   </div>
-  <script src="../../Pokedex/Utils.js"></script>
-  <script src="../../Pokedex/Pokedex/FetchPokemon.js"></script>
-  <script src="../../Pokedex/Detail/Detail-Sprite.js"></script>
-  <script src="../../Pokedex/Detail/Detail-Info-right.js"></script>
-  <script src="../../Pokedex/Detail/Detail-Info-left.js"></script>
+  <script src="../../Javascript/Pokedex/Utils.js"></script>
+  <script src="../../Javascript/Pokedex/Pokedex-Page/FetchPokemon.js"></script>
+  <script src="../../Javascript/Pokedex/Detail-Page/Detail-Sprite.js"></script>
+  <script src="../../Javascript/Pokedex/Detail-Page/Detail-Info-right.js"></script>
+  <script src="../../Javascript/Pokedex/Detail-Page/Detail-Info-left.js"></script>
   <script>
     document.addEventListener('DOMContentLoaded', () => {
       fetchPokemonDetailPage();
@@ -69,8 +69,8 @@
   </script>
 </body>
 <div class="bottom-buttons-right">
-  <button onclick="window.location.href='/index'">Accueil</button>
-  <button onclick="window.location.href='/pokedex'">Retour au Pokédex</button>
+  <button onclick="window.location.href='../../index.html'">Accueil</button>
+  <button onclick="window.location.href='Pokedex.html'">Retour au Pokédex</button>
 </div>
 
 </html>

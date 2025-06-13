@@ -29,7 +29,7 @@ function displayPokemon(pokemon, pokemonList) {
 
     //Detect redirection Detail
     div.onclick = () => {
-        window.location.href = '/pokedex/detail?name=' + pokemon.name;
+        window.location.href = '../../pages/Pokedex/detail.html?name=' + pokemon.name;
     };
 
     //View conteneur Pokemon
