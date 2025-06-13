@@ -11,17 +11,14 @@ document.addEventListener("DOMContentLoaded", () => {
     const quickCalcInputs = document.querySelector('.quick-calc-inputs');
     const resultatQuick = document.querySelector('#resultat-quick');
 
-    // Vérifie si les éléments sont bien sélectionnés
     if (!touches.length || !ecran) {
         console.error("Les éléments de la calculatrice ne sont pas trouvés. Vérifie la structure HTML.");
         return;
     }
 
-    // Variables pour stocker l'expression et le résultat
     let expression = "";
     let historique = [];
 
-    // Fonction pour ajouter un calcul à l'historique
     function ajouterHistorique(calcul, resultat) {
         const calculElement = document.createElement("div");
         calculElement.className = "historique-item";
@@ -48,56 +45,43 @@ document.addEventListener("DOMContentLoaded", () => {
 
         calculElement.appendChild(calculText);
         calculElement.appendChild(resultatText);
-
-        // Ajouter le nouveau calcul au début de l'historique
         historiqueContent.insertBefore(calculElement, historiqueContent.firstChild);
 
-        // Limiter l'historique à 10 calculs
         while (historiqueContent.children.length > 10) {
             historiqueContent.removeChild(historiqueContent.lastChild);
         }
 
-        // Sauvegarder dans le tableau historique
         historique.unshift({ calcul, resultat });
         if (historique.length > 10) {
             historique.pop();
         }
     }
 
-    // Fonction pour vérifier la division par zéro
     function verifierDivisionParZero(expr) {
-        // Vérifie si l'expression contient une division par zéro (pour / et ÷)
         const regex = /[\/÷]\s*0(?![0-9])/;
         return regex.test(expr);
     }
 
-    // Ajout des événements sur chaque bouton de la calculatrice
     touches.forEach((touche) => {
         touche.addEventListener("click", () => {
             const valeur = touche.textContent.toLowerCase();
 
             if (valeur === "c") {
-                // Réinitialiser l'écran
                 expression = "";
                 ecran.textContent = "0";
             } else if (valeur === "=") {
-                // Calculer le résultat
                 try {
-                    // Vérifier la division par zéro avant de calculer
                     if (verifierDivisionParZero(expression)) {
-                        throw new Error("Division par zéro impossible");
+                        throw new Error("impossible");
                     }
 
-                    // Remplacer les symboles pour l'évaluation
                     const expressionEval = expression.replace(/×/g, '*').replace(/÷/g, '/');
                     const resultat = eval(expressionEval);
 
-                    // Vérifier si le résultat est un nombre valide
                     if (!isFinite(resultat)) {
                         throw new Error("Résultat invalide");
                     }
 
-                    // Formater le résultat (limiter les décimales si nécessaire)
                     const resultatFormate = Number.isInteger(resultat) ? resultat : parseFloat(resultat.toFixed(4));
 
                     ecran.textContent = resultatFormate;
@@ -108,7 +92,6 @@ document.addEventListener("DOMContentLoaded", () => {
                     expression = "";
                 }
             } else {
-                // Ajouter la valeur à l'expression
                 expression += valeur;
                 ecran.textContent = expression;
             }
@@ -123,18 +106,14 @@ document.addEventListener("DOMContentLoaded", () => {
             const resultatSpan = parent.querySelector("span");
 
             if (parent.querySelector("h3").textContent === "Calcul de Dégâts") {
-                // Calcul des dégâts
                 const attaque = parseFloat(inputs[0].value) || 0;
                 const defense = parseFloat(inputs[1].value) || 0;
                 const puissance = parseFloat(inputs[2].value) || 0;
 
                 const degats = Math.floor((((2 * 50 / 5 + 2) * attaque * puissance / defense) / 50 + 2) * 0.85);
                 resultatSpan.textContent = degats;
-
-                // Ajouter à l'historique
                 ajouterHistorique(`Dégâts: ${attaque} × ${puissance} / ${defense}`, degats);
             } else if (parent.querySelector("h3").textContent === "Calcul de Stats") {
-                // Calcul des stats
                 const niveau = parseFloat(inputs[0].value) || 0;
                 const base = parseFloat(inputs[1].value) || 0;
                 const ev = parseFloat(inputs[2].value) || 0;
@@ -142,45 +121,35 @@ document.addEventListener("DOMContentLoaded", () => {
 
                 const stat = Math.floor(((2 * base + iv + ev / 4) * niveau / 100) + 5);
                 resultatSpan.textContent = stat;
-
-                // Ajouter à l'historique
                 ajouterHistorique(`Stat: Niv.${niveau} Base${base} EV${ev} IV${iv}`, stat);
             }
         });
     });
 
-    // Gestion des calculs rapides Pokémon
     let currentQuickCalc = null;
 
-    // Cacher tous les inputs au démarrage
     document.querySelectorAll('.calc-inputs').forEach(input => {
         input.style.display = 'none';
     });
 
     quickCalcButtons.forEach(button => {
         button.addEventListener('click', () => {
-            // Retirer la classe active de tous les boutons
             quickCalcButtons.forEach(btn => btn.classList.remove('active'));
-            // Ajouter la classe active au bouton cliqué
             button.classList.add('active');
 
             currentQuickCalc = button.dataset.calc;
 
-            // Cacher tous les inputs
             document.querySelectorAll('.calc-inputs').forEach(input => {
                 input.style.display = 'none';
             });
 
-            // Afficher les inputs correspondants
             document.querySelector(`#${currentQuickCalc}-inputs`).style.display = 'block';
 
-            // Mettre à jour le texte du bouton de calcul
             const quickCalcSubmit = document.querySelector('#quick-calc-submit');
             quickCalcSubmit.textContent = `Calculer ${button.textContent}`;
         });
     });
 
-    // Gestion du bouton de calcul rapide
     document.querySelector('#quick-calc-submit').addEventListener('click', () => {
         let result;
 
@@ -197,7 +166,6 @@ document.addEventListener("DOMContentLoaded", () => {
                     return;
                 }
 
-                // Formule de capture Pokémon
                 const a = ((3 * pvMax - 2 * pvActuels) * tauxCapture * modifBall) / (3 * pvMax);
                 const b = 65536 / Math.sqrt(Math.sqrt(255 / a));
                 const captureRate = Math.min(255, Math.floor(b * etatPokemon));
@@ -214,7 +182,6 @@ document.addEventListener("DOMContentLoaded", () => {
                     return;
                 }
 
-                // Formule de gain d'expérience
                 const baseExp = 100;
                 const expGain = Math.floor((baseExp * niveauBattu * typePokemon) / 7);
                 result = `Gain d'expérience: ${expGain}`;
@@ -230,7 +197,6 @@ document.addEventListener("DOMContentLoaded", () => {
                     return;
                 }
 
-                // Formule de gain d'EV
                 const evGain = Math.floor(evBase * pokerus * powerItem);
                 result = `Gain d'EV: ${evGain}`;
                 break;
@@ -244,7 +210,6 @@ document.addEventListener("DOMContentLoaded", () => {
                     return;
                 }
 
-                // Calcul de probabilité cumulative
                 const probaShiny = 1 - Math.pow((methodeShiny - 1) / methodeShiny, nbRencontres);
                 result = `Probabilité d'avoir trouvé un Shiny après ${nbRencontres} rencontres: ${(probaShiny * 100).toFixed(2)}%`;
                 break;
@@ -257,10 +222,8 @@ document.addEventListener("DOMContentLoaded", () => {
         ajouterHistorique(`Pokémon ${currentQuickCalc}: ${result}`, '');
     });
 
-    // Gestion du bouton de calcul Pokémon
     pokemonBtn.addEventListener('click', calculatePokemon);
 
-    // Initialisation
     ecran.textContent = "0";
     quickCalcInputs.style.display = 'none';
 }); 
