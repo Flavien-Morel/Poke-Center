@@ -129,14 +129,14 @@
     background-color: #ff4c4c;
 }
 
-.bouton:nth-child(16) {
+.bouton:nth-child(19) {
     background-color: #4caf50;
     color: white;
     grid-column: span 2;
     font-weight: bold;
 }
 
-.bouton:nth-child(16):hover {
+.bouton:nth-child(19):hover {
     background-color: #43a047;
 }
 

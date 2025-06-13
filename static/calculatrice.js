@@ -64,6 +64,13 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     }
 
+    // Fonction pour vérifier la division par zéro
+    function verifierDivisionParZero(expr) {
+        // Vérifie si l'expression contient une division par zéro (pour / et ÷)
+        const regex = /[\/÷]\s*0(?![0-9])/;
+        return regex.test(expr);
+    }
+
     // Ajout des événements sur chaque bouton de la calculatrice
     touches.forEach((touche) => {
         touche.addEventListener("click", () => {
@@ -76,6 +83,11 @@ document.addEventListener("DOMContentLoaded", () => {
             } else if (valeur === "=") {
                 // Calculer le résultat
                 try {
+                    // Vérifier la division par zéro avant de calculer
+                    if (verifierDivisionParZero(expression)) {
+                        throw new Error("Division par zéro impossible");
+                    }
+
                     // Remplacer les symboles pour l'évaluation
                     const expressionEval = expression.replace(/×/g, '*').replace(/÷/g, '/');
                     const resultat = eval(expressionEval);
@@ -92,7 +104,7 @@ document.addEventListener("DOMContentLoaded", () => {
                     ajouterHistorique(expression, resultatFormate);
                     expression = resultatFormate.toString();
                 } catch (error) {
-                    ecran.textContent = "Erreur";
+                    ecran.textContent = error.message === "impossible" ? "Division par zéro impossible" : "Erreur";
                     expression = "";
                 }
             } else {
@@ -180,7 +192,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 const modifBall = parseFloat(document.querySelector('#modif-ball').value);
                 const etatPokemon = parseFloat(document.querySelector('#etat-pokemon').value);
 
-                if (isNaN(pvActuels) || isNaN(pvMax) || isNaN(tauxCapture) || isNaN(modifBall) || maxHP === 0) {
+                if (isNaN(pvActuels) || isNaN(pvMax) || isNaN(tauxCapture) || isNaN(modifBall) || pvMax === 0) {
                     resultatQuick.textContent = 'Veuillez entrer des valeurs valides';
                     return;
                 }
